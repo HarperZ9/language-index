@@ -211,7 +211,7 @@ class Builder:
             f'<a href="{up}{href}"{" aria-current=page" if key == page else ""}>{label}</a>'
             for key, href, label in (("home", "", "Leaderboard"), ("compare", "compare/", "Compare"),
                                      ("programs", "programs/", "Programs"), ("method", "method/", "Method"),
-                                     ("submit", "submit/", "Add a language"))
+                                     ("submit", "submit/", "Submit"))
         )
         s = self.data["summary"]
         canonical = f'<link rel="canonical" href="{ORIGIN}/{path}">' if ORIGIN else ""

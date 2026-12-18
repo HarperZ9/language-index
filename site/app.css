@@ -37,7 +37,7 @@ p{margin:0}
 .brand{display:flex;align-items:center;gap:9px;font-weight:650;color:var(--ink);text-decoration:none;letter-spacing:-.02em;white-space:nowrap}
 .mark{width:20px;height:20px;fill:currentColor}
 .top nav{display:flex;gap:2px;margin-right:auto}
-.top nav a{padding:6px 11px;border-radius:99px;text-decoration:none;color:var(--muted);font-size:14px;font-weight:500}
+.top nav a{white-space:nowrap;padding:6px 11px;border-radius:99px;text-decoration:none;color:var(--muted);font-size:14px;font-weight:500}
 .top nav a:hover{color:var(--ink);background:var(--soft)}
 .top nav a[aria-current]{color:var(--ink);background:var(--soft)}
 .tools{display:flex;align-items:center;gap:4px}
@@ -95,14 +95,14 @@ p{margin:0}
 .btn.primary{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .btn.primary:hover{opacity:.88;border-color:var(--ink)}
 .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.runbox{border:1px solid var(--line);border-radius:var(--r);padding:22px;margin-top:16px;display:grid;gap:10px}
+.runbox{scroll-margin-top:calc(var(--top) + 76px);border:1px solid var(--line);border-radius:var(--r);padding:22px;margin-top:16px;display:grid;gap:10px}
 .runbox .panel-head{margin-bottom:2px}
 .runbox .sub{margin-top:0;max-width:92ch}
 .command{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:var(--r2);background:var(--soft);padding:6px 6px 6px 14px;margin-top:8px;min-width:0}
 .command code{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;font:13px/1.9 var(--mono);color:var(--ink);background:none;padding:0;scrollbar-width:none}
 .command .btn{flex:none;height:30px;font-size:13px}
 .ways{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.ways .panel{margin-top:0}
+.ways .panel{margin-top:0;min-width:0}
 .way h2{margin-bottom:2px}
 .way .sub{margin-bottom:6px}
 .prose ol{padding-left:20px;margin:6px 0}
@@ -306,6 +306,7 @@ table.plain .num{text-align:right}
   :root{--top:0px}
   .top{position:static}
   .top nav{order:3;width:100%;margin:0;overflow-x:auto}
+  .top nav{gap:0}.top nav a{padding:6px 6px;font-size:13px}
   .tools{margin-left:auto}
   .search:not(.inline) input{width:120px}.search kbd{display:none}
   .intro{padding:34px 0 22px}
