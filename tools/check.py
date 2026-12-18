@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check the built site: every page, link, data file and source is present and consistent."""
 
+import hashlib
 import json
 import re
 import sys
@@ -40,6 +41,13 @@ def main():
         need(len(json.loads((DIST / f"data/program/{task}.json").read_text())) == len(langs), f"code for {task}")
     for run in summary["history"]:
         need((DIST / "data/runs" / run["file"]).is_file(), f"trials {run['file']}")
+    installer = (DIST / "bench.py").read_text()
+    for name in ("bench-kit.zip", "bench-linux.zip"):
+        digest = hashlib.sha256((DIST / name).read_bytes()).hexdigest()
+        need(f'"{digest}"' in installer, f"installer does not pin {name}")
+    need("ORIGIN" not in installer and "_DIGEST" not in installer, "installer has an unfilled placeholder")
+    starter = (ROOT / "tools/port_template.py").read_text().replace("__NAME__", "Starter").replace("__KEY__", "starter")
+    compile(starter, "port_template.py", "exec")
     for page in DIST.rglob("*.html"):
         text = page.read_text()
         for target in re.findall(r'(?:href|src)="([^"#?]+)', text):

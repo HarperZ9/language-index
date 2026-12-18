@@ -92,6 +92,20 @@ p{margin:0}
 .btn{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-weight:500}
 .btn:hover,.pick-btn:hover,.select select:hover{border-color:var(--faint)}
 .btn:active,.pick-btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.primary:hover{opacity:.88;border-color:var(--ink)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.runbox{border:1px solid var(--line);border-radius:var(--r);padding:22px;margin-top:16px;display:grid;gap:10px}
+.runbox .panel-head{margin-bottom:2px}
+.runbox .sub{margin-top:0;max-width:92ch}
+.command{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:var(--r2);background:var(--soft);padding:6px 6px 6px 14px;margin-top:8px;min-width:0}
+.command code{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;font:13px/1.9 var(--mono);color:var(--ink);background:none;padding:0;scrollbar-width:none}
+.command .btn{flex:none;height:30px;font-size:13px}
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ways .panel{margin-top:0}
+.way h2{margin-bottom:2px}
+.way .sub{margin-bottom:6px}
+.prose ol{padding-left:20px;margin:6px 0}
 .btn.ghost{border-color:transparent;color:var(--muted)}
 .btn.ghost:hover{color:var(--ink);background:var(--soft)}
 :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
@@ -295,6 +309,7 @@ table.plain .num{text-align:right}
   .tools{margin-left:auto}
   .search:not(.inline) input{width:120px}.search kbd{display:none}
   .intro{padding:34px 0 22px}
+  .ways{grid-template-columns:1fr}.runbox{padding:16px}
   .panel,.card{padding:16px}
   .scroller{margin:0 -16px;padding:0 16px 4px}
   .table-wrap{overflow-x:auto;margin:0 -16px;padding:0 16px}

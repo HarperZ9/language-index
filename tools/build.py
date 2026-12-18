@@ -17,7 +17,8 @@ SITE = ROOT / "site"
 META = ROOT / "meta"
 DIST = ROOT / "dist"
 REPO = "https://github.com/ParkerrDev/language-index"
-ORIGIN = os.environ.get("INDEX_ORIGIN", "").rstrip("/")
+ORIGIN = os.environ.get("INDEX_ORIGIN", "https://language-index.parkerrhunt.workers.dev").rstrip("/")
+KIT = ROOT / "kit"
 
 sys.path.insert(0, str(ROOT))
 os.chdir(ROOT)
@@ -26,6 +27,13 @@ from evaluation.matched import ports, publish, toolchains  # noqa: E402
 from evaluation.matched.cases import TASKS  # noqa: E402
 
 E = html.escape
+
+
+def kit_names():
+    """Languages the downloadable kit runs from prebuilt programs, in board order."""
+    import zipfile
+    with zipfile.ZipFile(KIT / "bench-linux.zip") as archive:
+        return list(json.loads(archive.read("native/manifest.json"))["entries"])
 
 
 def slugs(names):
@@ -178,6 +186,10 @@ GITHUB = ('<svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><p
           '-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56'
           '.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42'
           '-3.58-8-8-8"/></svg>')
+TERMINAL = ('<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" '
+            'stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 4 4-4 4"/><path d="M12 16h7"/></svg>')
+PLUS = ('<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" '
+        'stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>')
 THEME = ('<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" '
          'stroke-width="1.6"/><path fill="currentColor" d="M12 3.5a8.5 8.5 0 0 1 0 17z"/></svg>')
 
@@ -198,7 +210,8 @@ class Builder:
         nav = "".join(
             f'<a href="{up}{href}"{" aria-current=page" if key == page else ""}>{label}</a>'
             for key, href, label in (("home", "", "Leaderboard"), ("compare", "compare/", "Compare"),
-                                     ("programs", "programs/", "Programs"), ("method", "method/", "Method"))
+                                     ("programs", "programs/", "Programs"), ("method", "method/", "Method"),
+                                     ("submit", "submit/", "Add a language"))
         )
         s = self.data["summary"]
         canonical = f'<link rel="canonical" href="{ORIGIN}/{path}">' if ORIGIN else ""
@@ -247,12 +260,25 @@ class Builder:
 
     def home(self):
         s = self.data["summary"]
+        order = [row["n"] for row in self.data["langs"]]
+        kit = sorted(kit_names(), key=order.index)
         outputs = f"{s['launches'] * s['batch']:,} answers checked"
         body = f"""
 <section class="intro">
 <h1>The same {s["programs"]} programs in {s["languages"]} languages</h1>
 <p class="lede">Ranked on speed, memory and how much code it takes. C is fixed at 50.</p>
 <p class="meta"><span>Edition {s["edition"]}</span><span>{s["date"]}</span><span>{s["launches"]:,} timed runs</span><span>{outputs}</span></p>
+<p class="actions"><button class="btn primary" type="button" id="run-open" aria-expanded="false" aria-controls="run">{TERMINAL}Run it locally</button><a class="btn" href="submit/">{PLUS}Add a language</a></p>
+<div class="runbox" id="run" hidden>
+<div class="panel-head">
+<div><h2>Run it on your machine</h2><p class="sub">{len(kit)} of the languages, from checksummed downloads, in about a minute.</p></div>
+<div class="seg" id="run-mode" role="tablist" aria-label="What to run"></div>
+</div>
+<div class="command"><code id="run-command" data-base="curl -fsSL {ORIGIN}/bench.py | python3 -I -">curl -fsSL {ORIGIN}/bench.py | python3 -I -</code><button class="btn" type="button" data-copy>Copy</button></div>
+<p class="sub" id="run-note"></p>
+<p class="sub">Linux x86-64 with Python 3.10 or later runs {E(", ".join(kit))}. macOS and other Linux CPUs run C and Python with a C compiler. Nothing is installed or uploaded: the results are saved in a new folder where you run it.</p>
+<p class="sub"><a href="bench.py">Read the installer</a> · <a href="{REPO}#run-the-benchmarks">More options</a></p>
+</div>
 </section>
 <section class="trio" id="highlights" aria-label="Leaders by measure"></section>
 <section class="panel" id="chart-panel">
@@ -396,6 +422,16 @@ class Builder:
                           description=f"The {s['programs']} matched programs behind the Language Index, with every language's result and code.",
                           body=body, depth=1, page="programs", scripts=("programs.js",), inline=inline, path="programs/")
 
+    def submit(self):
+        s = self.data["summary"]
+        text = (SITE / "submit.html").read_text()
+        values = dict(programs=s["programs"], answers=f"{s['programs'] * s['batch']:,}", repo=REPO,
+                      issue=REPO + "/issues/new?template=language.yml")
+        body = re.sub(r"\{\{(\w+)\}\}", lambda m: str(values[m[1]]), text)
+        return self.shell(title="Add a language · Language Index",
+                          description="Suggest a language for the Language Index, or port it yourself with a working starter and a check for all its answers.",
+                          body=body, depth=1, page="submit", path="submit/")
+
     def missing(self):
         body = """
 <section class="intro"><h1>Nothing here</h1><p class="lede">That page does not exist. The leaderboard has every language.</p>
@@ -429,7 +465,8 @@ class Builder:
         values = dict(languages=s["languages"], programs=s["programs"], families=s["families"], edition=s["edition"],
                       date=s["date"], launches=f"{s['launches']:,}", outputs=f"{s['launches'] * s['batch']:,}",
                       cpu=E(s["cpu"]), risks=E(risks), history=history, excluded=excluded, count=len(self.data["excluded"]),
-                      batch=s["batch"], repo=REPO, volume=volume, revision=s["revision"][:12])
+                      batch=s["batch"], repo=REPO, volume=volume, revision=s["revision"][:12],
+                      kit=len(kit_names()), origin=ORIGIN)
         body = re.sub(r"\{\{(\w+)\}\}", lambda m: str(values[m[1]]), text)
         return self.shell(title="Method · Language Index",
                           description="How the Language Index measures and scores languages, what it leaves out, and how to run it yourself.",
@@ -453,7 +490,7 @@ def main():
     if DIST.exists():
         shutil.rmtree(DIST)
     for path in SITE.rglob("*"):
-        if path.is_file() and path.name not in ("method.html", "README.md"):
+        if path.is_file() and path.name not in ("method.html", "submit.html", "README.md"):
             write(DIST / path.relative_to(SITE), path.read_bytes())
     b = Builder(data)
     write(DIST / "index.html", b.home())
@@ -461,6 +498,13 @@ def main():
     write(DIST / "programs/index.html", b.programs())
     write(DIST / "method/index.html", b.method())
     write(DIST / "404.html", b.missing())
+    write(DIST / "submit/index.html", b.submit())
+    installer = (ROOT / "tools/installer.py").read_text().replace("ORIGIN", ORIGIN)
+    for name, mark in (("bench-kit.zip", "KIT_DIGEST"), ("bench-linux.zip", "NATIVE_DIGEST")):
+        raw = (KIT / name).read_bytes()
+        (DIST / name).write_bytes(raw)
+        installer = installer.replace(mark, hashlib.sha256(raw).hexdigest())
+    write(DIST / "bench.py", installer)
     write(DIST / "data/scopes.json", compact(data["scopes"]))
     write(DIST / "data/index.json", compact(dict(summary=data["summary"], languages=data["langs"],
                                                  programs=data["programs"], excluded=data["excluded"])))

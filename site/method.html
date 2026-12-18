@@ -38,11 +38,13 @@
 <p>Each time the field changes, every language is timed again together. Edition {{edition}} finished on {{date}} with {{launches}} timed runs, from revision <span class="hash">{{revision}}</span>.</p>
 <table class="plain"><thead><tr><th>Edition</th><th>Finished</th><th class="num">Languages</th><th>Data</th><th>SHA-256</th></tr></thead><tbody>{{history}}</tbody></table>
 
-<h2>Run it yourself</h2>
+<h2 id="run">Run it yourself</h2>
+<p>One command times {{kit}} of the languages on your machine in about a minute. Nothing is installed or uploaded.</p>
+<div class="command"><code>curl -fsSL {{origin}}/bench.py | python3 -I -</code><button class="btn" type="button" data-copy>Copy</button></div>
+<p>To rebuild this site from the published trials and replay every score:</p>
 <pre>git clone {{repo}}
 cd language-index
-make site      # rebuild this site from the published trials
-make check     # replay the scores and verify every archive</pre>
+make check</pre>
 <p>The harness, every language's build recipe and the full method notes are in the <a href="{{repo}}">repository</a>.</p>
 
 <h2 id="not-measured">Not measured</h2>

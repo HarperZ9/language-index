@@ -1,7 +1,7 @@
 PYTHON ?= python3
 export INDEX_ORIGIN ?= https://language-index.parkerrhunt.workers.dev
 
-.PHONY: site check serve deploy
+.PHONY: site check serve deploy new try
 
 # Rebuild dist/ from the trial archives in data/.
 site:
@@ -18,3 +18,12 @@ serve: site
 
 deploy: check
 	npx wrangler deploy
+
+# Start a port for a new language: make new NAME="My Language"
+new:
+	$(PYTHON) -B tools/new.py $(NAME)
+
+# Build one port and check all its answers: make try NAME=my_language TOOLS=/path/to/toolchain
+TOOLS ?= /usr
+try:
+	$(PYTHON) -B tools/try.py $(NAME) --tools $(TOOLS) $(if $(ONLY),--only $(ONLY))

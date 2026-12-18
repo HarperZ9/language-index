@@ -6,6 +6,25 @@
   const $ = id => document.getElementById(id);
   const base = langs.find(l => l.n === "C");
 
+  // Run it locally: the panel opens in place, and the command follows the chosen mode.
+  const runModes = [
+    { key: "", label: "Benchmark", note: "Times every program in two sessions and prints a ranked table." },
+    { key: " --check", label: "Check answers only", note: "Runs every program on fresh inputs and compares the answers. No timing." },
+  ];
+  const runCommand = $("run-command");
+  const pickRun = mode => {
+    runCommand.textContent = runCommand.dataset.base + mode.key;
+    $("run-note").textContent = mode.note;
+  };
+  tabs($("run-mode"), runModes, "", pickRun);
+  pickRun(runModes[0]);
+  const showRun = open => {
+    $("run").hidden = !open;
+    $("run-open").setAttribute("aria-expanded", String(open));
+  };
+  $("run-open").addEventListener("click", () => showRun($("run").hidden));
+  if (location.hash === "#run") showRun(true);
+
   // Startup is measured apart from the index and scored against C the same way.
   const startup = { key: "startup", label: "Startup", head: "Startup (ms)", title: "Startup",
     note: "Milliseconds to start, answer one input and exit. Not part of the index. Taller is faster.",

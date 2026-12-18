@@ -1,0 +1,68 @@
+name: Suggest a language
+description: Ask for a language to be added to the Language Index.
+title: "Add "
+labels: ["language"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks. A few facts are enough for us to write the port. If you would rather write it yourself, see [Add a language](https://language-index.parkerrhunt.workers.dev/submit/).
+  - type: input
+    id: name
+    attributes:
+      label: Language
+      placeholder: Mylang
+    validations:
+      required: true
+  - type: input
+    id: home
+    attributes:
+      label: Website or repository
+      placeholder: https://github.com/you/mylang
+    validations:
+      required: true
+  - type: textarea
+    id: install
+    attributes:
+      label: How to get the compiler or interpreter on Linux x86-64
+      description: A release link, or the commands that build it from source.
+      render: sh
+    validations:
+      required: true
+  - type: textarea
+    id: run
+    attributes:
+      label: How to build and run one file
+      description: Include the release or optimised settings your documentation recommends.
+      render: sh
+      placeholder: |
+        mylang build --release main.my -o main
+        ./main 1 2 3
+    validations:
+      required: true
+  - type: textarea
+    id: sample
+    attributes:
+      label: A small program
+      description: Optional, but it saves the most time. Read the arguments as integers and print the sum of 1 to n for each, one per line.
+      render: text
+  - type: input
+    id: licence
+    attributes:
+      label: Licence
+      placeholder: MIT
+  - type: checkboxes
+    id: needs
+    attributes:
+      label: What the programs need
+      description: Tick what you know to be true. Unticked boxes are fine, we will find out.
+      options:
+        - label: Signed 64-bit integers with division and remainder
+        - label: Loops, variables that can change and an array of integers
+        - label: The length of a text and the value of one byte in it
+        - label: Reads arguments, standard input or an environment variable, and prints plain lines
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: Known limits, the best contact, or whether you are one of its authors.

@@ -168,5 +168,15 @@ const LI = (() => {
     if (e.key === "/" && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) { e.preventDefault(); find.focus(); }
   });
 
+  // Any command line with a Copy button beside it.
+  document.addEventListener("click", async event => {
+    const button = event.target.closest("[data-copy]");
+    if (!button) return;
+    const code = button.parentElement.querySelector("code");
+    try { await navigator.clipboard.writeText(code.textContent); button.textContent = "Copied"; }
+    catch { button.textContent = "Press Ctrl+C"; getSelection().selectAllChildren(code); }
+    setTimeout(() => { button.textContent = "Copy"; }, 1400);
+  });
+
   return { root, data, el, fmt, against, measures, values, logo, chart, tabs, suggest, picker, code, load };
 })();

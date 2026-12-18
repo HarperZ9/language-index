@@ -1,0 +1,51 @@
+<section class="intro small"><h1>Add a language</h1><p class="lede">Any language that can run the {{programs}} programs can be ranked. There are two ways in.</p></section>
+
+<div class="ways">
+<section class="panel way">
+<h2>Suggest it</h2>
+<p class="sub">Two minutes. Tell us where the compiler is and how to run a file. We write the port.</p>
+<p class="actions"><a class="btn primary" href="{{issue}}" rel="noopener">Suggest a language</a></p>
+<p class="sub">Opens a short form on GitHub. You need a GitHub account.</p>
+</section>
+<section class="panel way">
+<h2>Port it yourself</h2>
+<p class="sub">You get a working starter and a check that tells you what is still wrong.</p>
+<div class="command"><code>git clone {{repo}} && cd language-index</code><button class="btn" type="button" data-copy>Copy</button></div>
+<div class="command"><code>make new NAME="My Language"</code><button class="btn" type="button" data-copy>Copy</button></div>
+<div class="command"><code>make try NAME=my_language TOOLS=/path/to/toolchain</code><button class="btn" type="button" data-copy>Copy</button></div>
+<p class="sub">Needs Python 3.11 or later and a C compiler for the first run.</p>
+</section>
+</div>
+
+<div class="prose">
+<h2>How porting works</h2>
+<ol>
+<li><code>make new</code> writes one file. It is a complete port that produces C, so <code>make try</code> passes straight away.</li>
+<li>Change it to your language a piece at a time: operators, expressions, statements, then the function header and the build command.</li>
+<li>Run <code>make try</code> after each change. It builds all {{programs}} programs and checks {{answers}} answers. A wrong one shows the program, the input, what came back and what was expected.</li>
+<li>When everything passes, open a pull request with that one file.</li>
+</ol>
+<p>You never write the {{programs}} programs by hand. Your file describes how your language spells a loop, a branch and an assignment, and every program is produced from the same shared definition. That is what keeps the algorithm identical everywhere.</p>
+
+<h2>What a language needs</h2>
+<ul>
+<li>It runs as an ordinary command-line program on Linux x86-64, with no network and no account.</li>
+<li>Signed 64-bit integers with division and remainder.</li>
+<li>A loop, a branch, variables that can change, and an array of 257 integers.</li>
+<li>The length of a text and the value of one byte in it.</li>
+<li>A way to take input (arguments, standard input or an environment variable) and to print plain lines with nothing added.</li>
+<li>A compiler or interpreter anyone can download, with a stated licence.</li>
+<li>Every run finishes within 20 seconds.</li>
+</ul>
+
+<h2>The rules</h2>
+<ul>
+<li>Use the language's default integer behaviour and the release build its own documentation recommends.</li>
+<li>Lay the code out the way the language's formatter or official examples do.</li>
+<li>Keep the shared variable names. No calls into another language.</li>
+<li>Say in the file's opening comment which choices you made and why.</li>
+</ul>
+
+<h2>What happens next</h2>
+<p>We check the answers on our machine, then time every language again together in the next edition, so all results come from one session. A language that cannot run the programs is still listed, with the reason: see <a href="../method/#not-measured">not measured</a>.</p>
+</div>

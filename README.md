@@ -15,7 +15,39 @@ On the site you can:
 - open a language to see its version, links, all 96 results and its code
 - put two languages side by side, down to the same program in both
 
-## Run it
+## Run the benchmarks
+
+```sh
+curl -fsSL https://language-index.parkerrhunt.workers.dev/bench.py | python3 -I -
+```
+
+On Linux x86-64 this times nine of the languages from checksummed downloads in
+about a minute and prints a ranked table. macOS and other Linux CPUs run C and
+Python with a C compiler. It needs Python 3.10 or later and curl. Nothing is
+installed or uploaded: the results are saved in a new folder where you run it.
+
+Add options after the dash:
+
+| Option | What it does |
+|---|---|
+| `--check` | Check the answers on fresh inputs, with no timing |
+| `--add Lua Rust` | Also run languages whose toolchains you have installed |
+| `--all` | Run every language. Needs every toolchain |
+| `--cpu 3` | Pin the runs to one CPU |
+| `--list` | List the language names |
+
+## Add a language
+
+[Suggest one](https://github.com/ParkerrDev/language-index/issues/new?template=language.yml) in two minutes, or port it yourself:
+
+```sh
+make new NAME="My Language"   # a working starter port
+make try NAME=my_language     # builds it and checks every answer
+```
+
+[CONTRIBUTING.md](CONTRIBUTING.md) has the details.
+
+## Rebuild the site
 
 ```sh
 git clone https://github.com/ParkerrDev/language-index
@@ -31,11 +63,12 @@ It needs Python 3.11 or later and nothing else.
 
 | Path | What it holds |
 |---|---|
+| `kit/` | The download the one-line benchmark command fetches |
 | `data/` | The timing archives of every edition, and the startup and answer checks |
 | `evaluation/` | The harness: program definitions, one port per language, scoring |
 | `meta/` | Links, licences and logos for each language, and a line about each program |
 | `site/` | The pages, styles and scripts |
-| `tools/` | `build.py` writes the site, `check.py` checks it |
+| `tools/` | `build.py` writes the site, `check.py` checks it, `new.py` and `try.py` start and test a port |
 
 ## Fairness
 
