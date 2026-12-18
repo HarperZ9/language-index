@@ -1,4 +1,5 @@
 PYTHON ?= python3
+export INDEX_ORIGIN ?= https://language-index.parkerrhunt.workers.dev
 
 .PHONY: site check serve deploy
 

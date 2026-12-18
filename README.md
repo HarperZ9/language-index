@@ -2,7 +2,7 @@
 
 83 programming languages, ranked on the same 96 programs.
 
-**[language-index.parkerrdev.workers.dev](https://language-index.parkerrdev.workers.dev/)**
+**[language-index.parkerrhunt.workers.dev](https://language-index.parkerrhunt.workers.dev/)**
 
 Every language runs the same small programs on one reserved core. Each gets a
 score for speed, memory and code size, measured against C, which sits at 50.
