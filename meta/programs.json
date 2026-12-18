@@ -1,0 +1,386 @@
+{
+  "zeros": {
+    "title": "Trailing zeros of n!",
+    "does": "Counts the trailing zeros of n factorial by dividing by powers of five."
+  },
+  "root": {
+    "title": "Integer square root",
+    "does": "Finds the largest integer whose square is at most n, by binary search."
+  },
+  "totient": {
+    "title": "Euler's totient",
+    "does": "Counts the integers up to n that share no factor with n, by trial division."
+  },
+  "divisors": {
+    "title": "Sum of divisors",
+    "does": "Sums every divisor of n, testing candidates up to the square root of n."
+  },
+  "prime": {
+    "title": "Primality test",
+    "does": "Returns 1 if n is prime and 0 if not, by trial division up to the square root."
+  },
+  "factors": {
+    "title": "Distinct prime factors",
+    "does": "Counts the distinct primes that divide n, by trial division."
+  },
+  "fibonacci": {
+    "title": "Fibonacci number",
+    "does": "Computes the nth Fibonacci number modulo 1000003 with a simple loop."
+  },
+  "collatz": {
+    "title": "Collatz steps",
+    "does": "Counts the halve or triple-plus-one steps it takes n to reach 1."
+  },
+  "modpower": {
+    "title": "Modular power",
+    "does": "Computes 37 to the power n modulo 1000003 by repeated squaring."
+  },
+  "josephus": {
+    "title": "Josephus survivor",
+    "does": "Finds the zero-based survivor when every 7th of n people in a circle is removed."
+  },
+  "reverse": {
+    "title": "Reverse decimal digits",
+    "does": "Reverses the decimal digits of n and returns the resulting number."
+  },
+  "fraction": {
+    "title": "Continued fraction sum",
+    "does": "Sums the quotients of Euclid's algorithm on n and 997."
+  },
+  "words_ascii": {
+    "title": "Count ASCII words",
+    "does": "Counts the words in the text, where a word is a run of non-space characters."
+  },
+  "run_length": {
+    "title": "Longest run",
+    "does": "Finds the length of the longest run of one repeated character in the text."
+  },
+  "tabs": {
+    "title": "Tab-expanded width",
+    "does": "Computes the width of the text after expanding tabs to 8-column stops."
+  },
+  "csv_fields": {
+    "title": "Count CSV fields",
+    "does": "Counts the fields in the text as one CSV row, ignoring commas inside quotes."
+  },
+  "capitals": {
+    "title": "Camel case boundaries",
+    "does": "Counts the places where a lowercase letter is directly followed by an uppercase one."
+  },
+  "percent": {
+    "title": "Percent-decoded length",
+    "does": "Computes the length of the text after each %XX escape becomes one character."
+  },
+  "depth": {
+    "title": "Parenthesis depth",
+    "does": "Finds the deepest nesting of parentheses in the text, or -1 if they do not balance."
+  },
+  "luhn": {
+    "title": "Luhn checksum",
+    "does": "Computes the Luhn sum of the digits modulo 10; a valid number gives 0."
+  },
+  "binary": {
+    "title": "Binary multiple of 7",
+    "does": "Returns 1 if the text, read as a binary number, is divisible by 7, else 0."
+  },
+  "clock_time": {
+    "title": "Parse clock time",
+    "does": "Reads the text as HH:MM and returns minutes since midnight, or -1 if invalid."
+  },
+  "identifier": {
+    "title": "Identifier check",
+    "does": "Returns 1 if the text is lowercase letters, digits and underscores, not digit first."
+  },
+  "ipv4": {
+    "title": "IPv4 address check",
+    "does": "Returns 1 if the text is four dotted numbers from 0 to 255 with no leading zeros."
+  },
+  "peaks": {
+    "title": "Count peaks",
+    "does": "Counts the digits in the text that are larger than both of their neighbors."
+  },
+  "variation": {
+    "title": "Total variation",
+    "does": "Sums the absolute differences between adjacent digits in the text."
+  },
+  "rise": {
+    "title": "Largest rise",
+    "does": "Finds the largest increase from any digit in the text to a later digit."
+  },
+  "ascent": {
+    "title": "Longest ascent",
+    "does": "Finds the length of the longest run of strictly increasing digits in the text."
+  },
+  "water": {
+    "title": "Trapped rain water",
+    "does": "Treats the digits as wall heights and totals the water trapped between them."
+  },
+  "smoothing": {
+    "title": "Weighted 1-2-1 smoothing",
+    "does": "Smooths the digits with a 1-2-1 filter and sums the outputs weighted by position."
+  },
+  "maxsum": {
+    "title": "Maximum subarray sum",
+    "does": "Finds the largest sum of any contiguous run of the digits, each reduced by 5."
+  },
+  "equilibrium": {
+    "title": "Equilibrium index",
+    "does": "Finds the first position where the digits before and after it have equal sums."
+  },
+  "pairs": {
+    "title": "Ascending pairs",
+    "does": "Counts pairs of digits where the earlier one is smaller, with a nested loop."
+  },
+  "balanced": {
+    "title": "Zero-sum subarrays",
+    "does": "Counts contiguous runs whose digits, each reduced by 5, sum to zero (nested loop)."
+  },
+  "alternating": {
+    "title": "Alternating parity run",
+    "does": "Finds the longest run of digits that alternate between odd and even."
+  },
+  "window": {
+    "title": "Best window of five",
+    "does": "Finds the largest sum of five consecutive digits with a sliding window."
+  },
+  "palindromes": {
+    "title": "Palindromic substrings",
+    "does": "Counts the palindromic substrings of the text by expanding around every center."
+  },
+  "period": {
+    "title": "Smallest period",
+    "does": "Finds the shortest shift at which the text repeats itself, trying each in turn."
+  },
+  "rotation": {
+    "title": "Least rotation",
+    "does": "Finds the start of the alphabetically smallest rotation, comparing each naively."
+  },
+  "bigrams": {
+    "title": "Distinct bigrams",
+    "does": "Counts the distinct pairs of adjacent characters, checking each against earlier ones."
+  },
+  "border": {
+    "title": "Longest border",
+    "does": "Finds the longest proper prefix of the text that is also a suffix, by direct compare."
+  },
+  "common": {
+    "title": "Longest common substring",
+    "does": "Finds the longest substring shared by the two halves of the text, by brute force."
+  },
+  "lis": {
+    "title": "Longest increasing subsequence",
+    "does": "Finds the longest strictly increasing subsequence of the digits, in quadratic time."
+  },
+  "nonadjacent": {
+    "title": "Best non-adjacent sum",
+    "does": "Finds the largest sum of digits in the text with no two chosen digits adjacent."
+  },
+  "coins": {
+    "title": "Fewest coins",
+    "does": "Finds the fewest coins of value 1, 4 and 7 that add up to n, using a table."
+  },
+  "decode": {
+    "title": "Count letter decodings",
+    "does": "Counts the ways to split the digits into numbers 1 to 26, modulo 1000003."
+  },
+  "jumps": {
+    "title": "Minimum jumps",
+    "does": "Finds the fewest jumps to the end when each digit is the longest jump, or -1."
+  },
+  "edit": {
+    "title": "Edit distance",
+    "does": "Computes the Levenshtein distance between the two halves of the text."
+  },
+  "adler": {
+    "title": "Adler-32 checksum",
+    "does": "Computes the Adler-32 checksum of the bytes of the text."
+  },
+  "fletcher": {
+    "title": "Fletcher-16 checksum",
+    "does": "Computes the Fletcher-16 checksum of the bytes of the text."
+  },
+  "isbn": {
+    "title": "ISBN-13 check digit",
+    "does": "Computes the ISBN-13 check digit for the 12 digits in the text."
+  },
+  "ones": {
+    "title": "Population count",
+    "does": "Counts the 1 bits in the binary form of n by repeated halving."
+  },
+  "trailing": {
+    "title": "Trailing zero bits",
+    "does": "Counts how many times n can be halved before it becomes odd."
+  },
+  "mirror": {
+    "title": "Reverse 24 bits",
+    "does": "Reverses the order of the low 24 bits of n."
+  },
+  "insertion": {
+    "title": "Insertion sort",
+    "does": "Insertion sorts the bytes of the text, then sums each byte times its sorted index."
+  },
+  "inversions": {
+    "title": "Count inversions",
+    "does": "Counts pairs of digits where the earlier one is larger, with a nested loop."
+  },
+  "select_k": {
+    "title": "Median digit",
+    "does": "Finds the middle digit of the text in sorted order by counting each digit."
+  },
+  "lower_bound": {
+    "title": "Lower bound search",
+    "does": "Binary searches the sorted digits for the first position holding 5 or more."
+  },
+  "first_pair": {
+    "title": "Find the pair 37",
+    "does": "Finds the index of the first 3 directly followed by 7 in the text, or -1."
+  },
+  "find_wild": {
+    "title": "Find ABA pattern",
+    "does": "Finds the first index where a digit repeats two places later past a different one, or -1."
+  },
+  "area": {
+    "title": "Polygon area",
+    "does": "Reads the digits as x, y points and returns twice the polygon area (shoelace)."
+  },
+  "diameter": {
+    "title": "Point set diameter",
+    "does": "Reads the digits as x, y points and finds the largest squared distance, all pairs."
+  },
+  "manhattan": {
+    "title": "Manhattan path length",
+    "does": "Reads the digits as x, y points and sums the Manhattan steps along the path."
+  },
+  "drawdown": {
+    "title": "Maximum drawdown",
+    "does": "Finds the largest drop from a running high to a later digit in the text."
+  },
+  "trades": {
+    "title": "Unlimited trades profit",
+    "does": "Sums every rise between adjacent digits, the best profit from trading freely."
+  },
+  "interest": {
+    "title": "Compound interest",
+    "does": "Grows 10000 by each digit as a percent rate, rounding down after every step."
+  },
+  "components": {
+    "title": "Connected components",
+    "does": "Joins 10 nodes by the digit pairs as edges and counts the groups, by relabeling."
+  },
+  "reach": {
+    "title": "Directed reachability",
+    "does": "Returns 1 if node 9 can be reached from node 0 along the digit pairs as edges."
+  },
+  "max_degree": {
+    "title": "Maximum degree",
+    "does": "Reads each digit as an edge endpoint and returns the highest degree of any node."
+  },
+  "makespan": {
+    "title": "Two-machine makespan",
+    "does": "Gives each digit as a job to the less loaded of two machines; returns the top load."
+  },
+  "waiting": {
+    "title": "Total waiting time",
+    "does": "Serves the digits as job lengths in order and sums how long each job waits."
+  },
+  "backlog": {
+    "title": "Peak queue backlog",
+    "does": "Tracks a queue that gains each digit and drains 5 per step; returns its peak."
+  },
+  "squared": {
+    "title": "Sum of squared differences",
+    "does": "Splits the text into digit pairs and sums the squared difference of each pair."
+  },
+  "dot": {
+    "title": "Dot product",
+    "does": "Splits the text into digit pairs and sums the product of each pair."
+  },
+  "variance": {
+    "title": "Scaled variance",
+    "does": "Computes the variance of the bytes of the text times the length squared."
+  },
+  "run_bytes": {
+    "title": "Run-length encoded size",
+    "does": "Computes the size of the text when run-length encoded at two bytes per run."
+  },
+  "varint": {
+    "title": "Varint byte length",
+    "does": "Counts the bytes needed to store n as a base-128 variable-length integer."
+  },
+  "delta": {
+    "title": "Delta zigzag hash",
+    "does": "Delta encodes the digits, zigzag maps each delta and hashes them in base 19."
+  },
+  "catalan": {
+    "title": "Catalan number",
+    "does": "Computes the nth Catalan number with the multiply-then-divide recurrence."
+  },
+  "choose": {
+    "title": "Choose 5 from n",
+    "does": "Computes the number of ways to choose 5 items from n, one factor at a time."
+  },
+  "partition": {
+    "title": "Integer partitions",
+    "does": "Counts the ways to write n as a sum of positive integers, modulo 1000003."
+  },
+  "residue": {
+    "title": "Factorial residue",
+    "does": "Computes n factorial modulo 1000003 by multiplying up from 2."
+  },
+  "inverse": {
+    "title": "Modular inverse",
+    "does": "Finds the inverse of n modulo 1009 by trying each candidate in turn."
+  },
+  "polynomial": {
+    "title": "Polynomial hash",
+    "does": "Hashes the bytes of the text as a base-31 polynomial modulo 65537."
+  },
+  "caesar": {
+    "title": "ROT13 hash",
+    "does": "Shifts each letter by 13 places and hashes the result in base 26 modulo 1000003."
+  },
+  "pangram": {
+    "title": "Pangram check",
+    "does": "Returns 1 if the text contains every letter a to z, scanning once per letter."
+  },
+  "vowels": {
+    "title": "Count vowels",
+    "does": "Counts the letters a, e, i, o and u in the text."
+  },
+  "walk": {
+    "title": "First return to zero",
+    "does": "Steps down for digits under 5 and up otherwise; returns the first step back at 0."
+  },
+  "carpark": {
+    "title": "Car park counter",
+    "does": "Counts cars: digits 5 and up add one, others remove one, held between 0 and 8."
+  },
+  "debounce": {
+    "title": "Debounced event count",
+    "does": "Counts digits of 5 or more, skipping the two digits after each one counted."
+  },
+  "convolution": {
+    "title": "Second difference energy",
+    "does": "Convolves the digits with the kernel 1, -2, 1 and sums the squared outputs."
+  },
+  "autocorr": {
+    "title": "Lag-3 autocorrelation",
+    "does": "Sums the products of digits three places apart, each first reduced by 5."
+  },
+  "threshold": {
+    "title": "Threshold crossings",
+    "does": "Counts adjacent digits that lie strictly on opposite sides of 5."
+  },
+  "unique": {
+    "title": "Distinct digits",
+    "does": "Counts how many different digits appear in the text."
+  },
+  "mode": {
+    "title": "Most frequent digit",
+    "does": "Finds the digit that appears most often in the text, the smallest on a tie."
+  },
+  "collisions": {
+    "title": "Equal digit pairs",
+    "does": "Counts pairs of positions in the text that hold the same digit."
+  }
+}

@@ -1,0 +1,19 @@
+PYTHON ?= python3
+
+.PHONY: site check serve deploy
+
+# Rebuild dist/ from the trial archives in data/.
+site:
+	$(PYTHON) -B tools/build.py
+
+# Validate every archive, replay the scores, rebuild and check the site.
+check:
+	$(PYTHON) -B -m evaluation.matched.publish
+	$(PYTHON) -B tools/build.py
+	$(PYTHON) -B tools/check.py
+
+serve: site
+	$(PYTHON) -m http.server 8000 --bind 127.0.0.1 --directory dist
+
+deploy: check
+	npx wrangler deploy

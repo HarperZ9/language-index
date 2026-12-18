@@ -1,0 +1,51 @@
+<section class="intro small"><h1>Method</h1><p class="lede">One definition of each program, written out in every language, run under the same rules, and every answer checked.</p></section>
+
+<div class="steps">
+<div><b>1. Same programs</b><span>{{programs}} small programs in {{families}} families. Each language's version is generated from one shared definition, so the algorithm never differs.</span></div>
+<div><b>2. Same run</b><span>One launch answers {{batch}} inputs. Every launch runs on one reserved core, in shuffled order, in two separate sessions.</span></div>
+<div><b>3. Checked answers</b><span>A run only counts if its output matches exactly and it prints no errors. {{outputs}} answers were checked in this edition.</span></div>
+</div>
+
+<div class="prose">
+<h2>The score</h2>
+<p>For each program and each measure, a language gets <code>100 × C / (C + its cost)</code>. Equal to C is 50. Half the cost of C is 66.7. Twice the cost is 33.3.</p>
+<ul>
+<li><b>Speed</b>: the mean of the wall time score and the CPU time score.</li>
+<li><b>Memory</b>: peak resident memory of the process.</li>
+<li><b>Code size</b>: tokens of the program's source, averaged over three public tokenizers.</li>
+</ul>
+<p>A program's index is the mean of those three. A language's index is the mean over all {{programs}} programs. Adding or removing another language never changes a score, because every score is measured against C alone.</p>
+<p>Startup time is measured separately and is not part of the index.</p>
+
+<h2>Keeping it fair</h2>
+<ul>
+<li>Each language uses its default integer behaviour and its documented release build.</li>
+<li>Layout follows the language's own formatter, so token counts are not tuned by hand.</li>
+<li>No program calls into another language.</li>
+<li>Variable and function names are the same everywhere.</li>
+<li>The site is run by the author of Metal, which is ranked here. That is why every source file, input, answer and timing is published, and why the build that produces this site is public.</li>
+</ul>
+
+<h2>What this does not tell you</h2>
+<ul>
+<li>These are small programs that start, answer and exit. Languages with a heavy runtime pay their startup on every run.</li>
+<li>One machine: {{cpu}}. During this edition's run the host recorded: {{risks}}.</li>
+<li>One implementation per language. A different compiler or flags would move the numbers.</li>
+<li>Code size counts tokens, not readability or how long the code took to write.</li>
+{{volume}}</ul>
+
+<h2>Editions</h2>
+<p>Each time the field changes, every language is timed again together. Edition {{edition}} finished on {{date}} with {{launches}} timed runs, from revision <span class="hash">{{revision}}</span>.</p>
+<table class="plain"><thead><tr><th>Edition</th><th>Finished</th><th class="num">Languages</th><th>Data</th><th>SHA-256</th></tr></thead><tbody>{{history}}</tbody></table>
+
+<h2>Run it yourself</h2>
+<pre>git clone {{repo}}
+cd language-index
+make site      # rebuild this site from the published trials
+make check     # replay the scores and verify every archive</pre>
+<p>The harness, every language's build recipe and the full method notes are in the <a href="{{repo}}">repository</a>.</p>
+
+<h2 id="not-measured">Not measured</h2>
+<p>{{count}} entries from the <a href="https://agentlanguages.dev/" rel="noopener">agentlanguages.dev</a> catalogue are not ranked. Each has a stated reason.</p>
+{{excluded}}
+</div>

@@ -1,0 +1,508 @@
+{
+ "C": {
+  "impl": "GCC",
+  "site": "https://www.open-std.org/jtc1/sc22/wg14/",
+  "source": "https://gcc.gnu.org/",
+  "license": "GPL-3.0",
+  "logo": "c.svg",
+  "color": null
+ },
+ "C++": {
+  "impl": "GCC",
+  "site": "https://isocpp.org/",
+  "source": "https://gcc.gnu.org/",
+  "license": "GPL-3.0",
+  "logo": "cplusplus.svg",
+  "color": "#2b6eaa"
+ },
+ "Metal": {
+  "impl": "Metal",
+  "site": "https://metal-lang.org/",
+  "source": "https://github.com/ParkerrDev/metal-lang",
+  "logo": "metal.svg",
+  "color": null
+ },
+ "Go": {
+  "impl": "Go",
+  "site": "https://go.dev/",
+  "source": "https://github.com/golang/go",
+  "license": "BSD-3-Clause",
+  "logo": "go.svg",
+  "color": "#00acd7"
+ },
+ "Java": {
+  "impl": "OpenJDK",
+  "site": "https://openjdk.org/",
+  "source": "https://github.com/openjdk/jdk",
+  "license": "GPL-2.0",
+  "logo": "java.svg",
+  "color": "#0074bd"
+ },
+ "Kotlin": {
+  "impl": "kotlinc on the JVM",
+  "site": "https://kotlinlang.org/",
+  "source": "https://github.com/JetBrains/kotlin",
+  "license": "Apache-2.0",
+  "logo": "kotlin.svg",
+  "color": "#bc1ce4"
+ },
+ "C#": {
+  "impl": ".NET SDK",
+  "site": "https://dotnet.microsoft.com/languages/csharp",
+  "source": "https://github.com/dotnet/roslyn",
+  "license": "MIT",
+  "logo": "csharp.svg",
+  "color": "#69237b"
+ },
+ "D": {
+  "impl": "DMD",
+  "site": "https://dlang.org/",
+  "source": "https://github.com/dlang/dmd",
+  "license": "BSL-1.0",
+  "logo": "d.ico",
+  "color": "#bc4e4d"
+ },
+ "Dart": {
+  "impl": "Dart SDK",
+  "site": "https://dart.dev/",
+  "source": "https://github.com/dart-lang/sdk",
+  "license": "BSD-3-Clause",
+  "logo": "dart.svg",
+  "color": "#08c7b7"
+ },
+ "Swift": {
+  "impl": "swiftc",
+  "site": "https://www.swift.org/",
+  "source": "https://github.com/swiftlang/swift",
+  "license": "Apache-2.0",
+  "logo": "swift.svg",
+  "color": "#f05239"
+ },
+ "JavaScript": {
+  "impl": "Node.js",
+  "site": "https://nodejs.org/",
+  "source": "https://github.com/nodejs/node",
+  "license": "MIT",
+  "logo": "javascript.svg",
+  "color": "#efda4f"
+ },
+ "TypeScript": {
+  "impl": "Node.js",
+  "site": "https://www.typescriptlang.org/",
+  "source": "https://github.com/microsoft/TypeScript",
+  "license": "Apache-2.0",
+  "logo": "typescript.svg",
+  "color": "#017bcc"
+ },
+ "Python": {
+  "impl": "CPython",
+  "site": "https://www.python.org/",
+  "source": "https://github.com/python/cpython",
+  "license": "PSF-2.0",
+  "logo": "python.svg",
+  "color": "#ffde56"
+ },
+ "PHP": {
+  "impl": "PHP CLI",
+  "site": "https://www.php.net/",
+  "source": "https://github.com/php/php-src",
+  "license": "PHP-3.01",
+  "logo": "php.svg",
+  "color": "#7377af"
+ },
+ "Lua": {
+  "impl": "PUC Lua",
+  "site": "https://www.lua.org/",
+  "source": "https://github.com/lua/lua",
+  "license": "MIT",
+  "logo": "lua.svg",
+  "color": "#020281"
+ },
+ "Ruby": {
+  "impl": "CRuby",
+  "site": "https://www.ruby-lang.org/",
+  "source": "https://github.com/ruby/ruby",
+  "license": "BSD-2-Clause",
+  "logo": "ruby.svg",
+  "color": "#ab190c"
+ },
+ "Perl": {
+  "impl": "perl",
+  "site": "https://www.perl.org/",
+  "source": "https://github.com/Perl/perl5",
+  "license": "Artistic-1.0",
+  "logo": "perl.svg",
+  "color": "#232379"
+ },
+ "Lean": {
+  "impl": "Lean 4",
+  "site": "https://lean-lang.org/",
+  "source": "https://github.com/leanprover/lean4",
+  "license": "Apache-2.0",
+  "logo": "lean.png",
+  "color": "#3264cf"
+ },
+ "Rust": {
+  "impl": "rustc",
+  "site": "https://www.rust-lang.org/",
+  "source": "https://github.com/rust-lang/rust",
+  "license": "MIT or Apache-2.0",
+  "logo": "rust.svg",
+  "color": null
+ },
+ "ZeroLang": {
+  "impl": "zero",
+  "site": "https://zerolang.ai/",
+  "source": "https://github.com/vercel-labs/zerolang",
+  "logo": "zero.ico",
+  "color": null
+ },
+ "Blood (bawk)": {
+  "impl": "bawk",
+  "site": "https://blood-lang.org/bawk",
+  "source": "https://blood-lang.org/",
+  "logo": "blood.svg",
+  "color": "#da1f39"
+ },
+ "Zig": {
+  "impl": "zig",
+  "site": "https://ziglang.org/",
+  "source": "https://codeberg.org/ziglang/zig",
+  "license": "MIT",
+  "logo": "zig.svg",
+  "color": "#f7a41d"
+ },
+ "R": {
+  "impl": "GNU R",
+  "site": "https://www.r-project.org/",
+  "source": "https://svn.r-project.org/R/",
+  "license": "GPL-2.0",
+  "logo": "r.svg",
+  "color": "#2065b8"
+ },
+ "Haskell": {
+  "impl": "GHC",
+  "site": "https://www.haskell.org/",
+  "source": "https://gitlab.haskell.org/ghc/ghc",
+  "license": "BSD-3-Clause",
+  "logo": "haskell.svg",
+  "color": "#56497b"
+ },
+ "Nim": {
+  "impl": "nim",
+  "site": "https://nim-lang.org/",
+  "source": "https://github.com/nim-lang/Nim",
+  "license": "MIT",
+  "logo": "nim.svg",
+  "color": "#f8dd22"
+ },
+ "Fortran": {
+  "impl": "GNU Fortran",
+  "site": "https://fortran-lang.org/",
+  "source": "https://gcc.gnu.org/fortran/",
+  "license": "GPL-3.0",
+  "logo": "fortran.svg",
+  "color": "#734c94"
+ },
+ "Objective-C": {
+  "impl": "Clang",
+  "site": "https://clang.llvm.org/",
+  "source": "https://github.com/llvm/llvm-project",
+  "license": "Apache-2.0 with LLVM exception",
+  "logo": "objectivec.svg",
+  "color": "#0b5a9d"
+ },
+ "AWK": {
+  "impl": "GNU Awk",
+  "site": "https://www.gnu.org/software/gawk/",
+  "source": "https://git.savannah.gnu.org/cgit/gawk.git",
+  "license": "GPL-3.0",
+  "logo": "awk.svg",
+  "color": null
+ },
+ "Tcl": {
+  "impl": "tclsh",
+  "site": "https://www.tcl-lang.org/",
+  "source": "https://github.com/tcltk/tcl",
+  "license": "TCL",
+  "logo": "tcl.svg",
+  "color": "#365f70"
+ },
+ "Bash/Shell": {
+  "impl": "GNU Bash",
+  "site": "https://www.gnu.org/software/bash/",
+  "source": "https://git.savannah.gnu.org/cgit/bash.git",
+  "license": "GPL-3.0",
+  "logo": "bash.svg",
+  "color": null
+ },
+ "Pascal": {
+  "impl": "Free Pascal",
+  "site": "https://www.freepascal.org/",
+  "source": "https://gitlab.com/freepascal.org/fpc/source",
+  "license": "GPL-2.0",
+  "logo": "pascal.svg",
+  "color": "#863b36"
+ },
+ "Visual Basic (.NET)": {
+  "impl": ".NET SDK",
+  "site": "https://learn.microsoft.com/dotnet/visual-basic/",
+  "source": "https://github.com/dotnet/roslyn",
+  "license": "MIT",
+  "logo": "visualbasic.svg",
+  "color": "#0e5792"
+ },
+ "F#": {
+  "impl": ".NET SDK",
+  "site": "https://fsharp.org/",
+  "source": "https://github.com/dotnet/fsharp",
+  "license": "MIT",
+  "logo": "fsharp.svg",
+  "color": "#30b9db"
+ },
+ "OCaml": {
+  "impl": "ocamlopt",
+  "site": "https://ocaml.org/",
+  "source": "https://github.com/ocaml/ocaml",
+  "license": "LGPL-2.1",
+  "logo": "ocaml.svg",
+  "color": "#ef7f06"
+ },
+ "Common Lisp": {
+  "impl": "SBCL",
+  "site": "https://www.sbcl.org/",
+  "source": "https://github.com/sbcl/sbcl",
+  "license": "Public domain and BSD",
+  "logo": "lisp.svg",
+  "color": null
+ },
+ "Scheme": {
+  "impl": "GNU Guile",
+  "site": "https://www.gnu.org/software/guile/",
+  "source": "https://git.savannah.gnu.org/cgit/guile.git",
+  "license": "LGPL-3.0",
+  "logo": "scheme.ico",
+  "color": "#ff0000"
+ },
+ "Vala": {
+  "impl": "valac",
+  "site": "https://vala.dev/",
+  "source": "https://gitlab.gnome.org/GNOME/vala",
+  "license": "LGPL-2.1",
+  "logo": "vala.svg",
+  "color": "#8b53ca"
+ },
+ "Ada": {
+  "impl": "GNAT",
+  "site": "https://ada-lang.io/",
+  "source": "https://gcc.gnu.org/",
+  "license": "GPL-3.0",
+  "logo": "ada.svg",
+  "color": "#395489"
+ },
+ "Crystal": {
+  "impl": "crystal",
+  "site": "https://crystal-lang.org/",
+  "source": "https://github.com/crystal-lang/crystal",
+  "license": "Apache-2.0",
+  "logo": "crystal.svg",
+  "color": null
+ },
+ "Kova": {
+  "impl": "kova",
+  "source": "https://github.com/kovalang-org",
+  "logo": "kova.png",
+  "color": null
+ },
+ "Pomarlang": {
+  "impl": "pomar",
+  "logo": "pomarlang.svg",
+  "color": "#e89b3c"
+ },
+ "Scala": {
+  "impl": "scalac on the JVM",
+  "site": "https://www.scala-lang.org/",
+  "source": "https://github.com/scala/scala",
+  "license": "Apache-2.0",
+  "logo": "scala.svg",
+  "color": "#d53222"
+ },
+ "Alien": {
+  "impl": "alien",
+  "source": "https://github.com/alienlang/alien",
+  "logo": "alien.svg",
+  "color": "#16a495"
+ },
+ "Gig": {
+  "impl": "gig",
+  "site": "https://gig-lang.org/",
+  "source": "https://github.com/UBIDECO/gig",
+  "logo": "gig.svg",
+  "color": "#16a34a"
+ },
+ "Fire": {
+  "impl": "fire",
+  "site": "https://firelang.si/",
+  "source": "https://github.com/justrach/firelang",
+  "logo": "fire.svg",
+  "color": "#ff4c14"
+ },
+ "Omega": {
+  "impl": "omega",
+  "site": "https://www.aienos.com/",
+  "source": "https://github.com/drakestapleton/omega-mv",
+  "logo": "omega.png",
+  "color": "#2e70d7"
+ },
+ "Koru": {
+  "impl": "koru",
+  "site": "https://korulang.org/",
+  "source": "https://github.com/korulang/koru",
+  "logo": "koru.svg",
+  "color": "#35e29f"
+ },
+ "Agentica": {
+  "logo": "agentica.png",
+  "color": "#ce0f37"
+ },
+ "AICore": {
+  "logo": "aicore.png",
+  "color": "#18559c"
+ },
+ "AILANG": {
+  "logo": "ailang.svg",
+  "color": "#c56516"
+ },
+ "Astra": {
+  "logo": "astra.svg",
+  "color": null
+ },
+ "Aver": {
+  "logo": "aver.svg",
+  "color": "#d97706"
+ },
+ "BHC (Haskell)": {
+  "logo": "bhc.svg",
+  "color": "#893aef"
+ },
+ "Calor": {
+  "logo": "calor.png",
+  "color": "#1c98b4"
+ },
+ "Clank": {
+  "logo": "clank.svg",
+  "color": null
+ },
+ "Codong": {
+  "logo": "codong.png",
+  "color": "#172f51"
+ },
+ "Faber": {
+  "logo": "faber.svg",
+  "color": "#16325b"
+ },
+ "Goth": {
+  "logo": "goth.png",
+  "color": "#503e69"
+ },
+ "H0": {
+  "logo": "h0.svg",
+  "color": "#ff326d"
+ },
+ "Hale": {
+  "logo": "hale.svg",
+  "color": "#a298ff"
+ },
+ "Hot": {
+  "logo": "hot.svg",
+  "color": "#ff7500"
+ },
+ "ilo": {
+  "logo": "ilo.svg",
+  "color": "#e7950b"
+ },
+ "Intent": {
+  "logo": "intent.png",
+  "color": "#265b6f"
+ },
+ "Kujo": {
+  "logo": "kujo.svg",
+  "color": null
+ },
+ "ll-lang": {
+  "logo": "lllang.svg",
+  "color": "#f46a1f"
+ },
+ "LLMLang": {
+  "logo": "llmlang.svg",
+  "color": null
+ },
+ "Lom": {
+  "logo": "lom.svg",
+  "color": null
+ },
+ "Lumen": {
+  "logo": "lumen.svg",
+  "color": "#fb53a3"
+ },
+ "Millipede": {
+  "logo": "millipede.svg",
+  "color": null
+ },
+ "Modula-9": {
+  "logo": "modula-9.svg",
+  "color": "#0f2b3d"
+ },
+ "MoonBit": {
+  "logo": "moonbit.png",
+  "color": "#ba2582"
+ },
+ "NanoLang": {
+  "logo": "nanolang.svg",
+  "color": null
+ },
+ "Omega (CathedralOS)": {
+  "logo": "omega-cathedral.png",
+  "color": "#b37848"
+ },
+ "Prove": {
+  "logo": "prove.png",
+  "color": "#4bdae8"
+ },
+ "Quod": {
+  "logo": "quod.png",
+  "color": null
+ },
+ "Raptor": {
+  "logo": "raptor.png",
+  "color": "#026c87"
+ },
+ "SEMAPRAX": {
+  "logo": "semaprax.png",
+  "color": "#75b6c4"
+ },
+ "Sigil": {
+  "logo": "sigil.svg",
+  "color": "#d9482c"
+ },
+ "Tacit": {
+  "logo": "tacit.svg",
+  "color": null
+ },
+ "Truss": {
+  "logo": "truss.svg",
+  "color": null
+ },
+ "Vera": {
+  "logo": "vera.png",
+  "color": null
+ },
+ "Vow": {
+  "logo": "vow.png",
+  "color": "#e44b26"
+ },
+ "With": {
+  "logo": "with.svg",
+  "color": "#78e0c6"
+ }
+}
