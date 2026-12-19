@@ -13,7 +13,7 @@
 <p>For each program and each measure, a language gets <code>100 × C / (C + its cost)</code>. Equal to C is 50. Half the cost of C is 66.7. Twice the cost is 33.3.</p>
 <ul>
 <li><b>Speed</b>: the mean of the wall time score and the CPU time score.</li>
-<li><b>Memory</b>: peak resident memory of the process.</li>
+<li><b>Memory</b>: peak resident memory of the process, read exactly when it exits, in a second run of the same launch that is not timed.</li>
 <li><b>Code size</b>: tokens of the program's source, averaged over three public tokenizers.</li>
 </ul>
 <p>A program's index is the mean of those three. A language's index is the mean over all {{programs}} programs. Adding or removing another language never changes a score, because every score is measured against C alone.</p>
@@ -38,6 +38,7 @@
 
 <h2>Editions</h2>
 <p>Each time the field changes, every language is timed again together. Edition {{edition}} finished on {{date}} with {{launches}} timed runs, from revision <span class="hash">{{revision}}</span>.</p>
+<p>Edition 8 keeps the 84 languages of edition 7 and changes two things. Metal's programs use its short procedures, a form added to the language after edition 7 because of its code size result, and its driver writes its output once. Memory is read exactly: before, every small program read about 0.5 MB, which was the timer's own size. The <a href="{{repo}}/blob/master/evaluation/matched/edition8.md">edition 8 notes</a> give the reasons and the evidence. Edition 7 stays in the table below.</p>
 <table class="plain"><thead><tr><th>Edition</th><th>Finished</th><th class="num">Languages</th><th>Data</th><th>SHA-256</th></tr></thead><tbody>{{history}}</tbody></table>
 
 <h2 id="run">Run it yourself</h2>
