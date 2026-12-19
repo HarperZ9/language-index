@@ -1,7 +1,7 @@
 "use strict";
 
 (() => {
-  const { el, fmt, against, logo, picker, load } = LI;
+  const { el, fmt, against, logo, picker, load, tool } = LI;
   const { langs, programs, families } = LI.data;
   const $ = id => document.getElementById(id);
   const query = new URLSearchParams(location.search);
@@ -21,7 +21,8 @@
 
   const sides = $("pick");
   const left = picker(sides, langs, a, l => { a = l; draw(); });
-  sides.append(el("span", { class: "vs", text: "against" }));
+  sides.append(el("div", { class: "vs" }, el("span", { text: "vs." }),
+    tool("swap", "Swap sides", () => { [a, b] = [b, a]; left.show(a); right.show(b); draw(); })));
   const right = picker(sides, langs, b, l => { b = l; draw(); });
 
   function tile(label, text, score) {

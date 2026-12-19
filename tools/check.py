@@ -56,6 +56,10 @@ def main():
             path = (DIST / target.lstrip("/")) if target.startswith("/") else (page.parent / target)
             path = path.resolve()
             need(path.is_file() or (path / "index.html").is_file(), f"{page.relative_to(DIST)} links to missing {target}")
+    # Every element the home script looks up by id must be in the home page.
+    home = (DIST / "index.html").read_text()
+    for name in sorted(set(re.findall(r'\$\("([a-z-]+)"\)', (DIST / "home.js").read_text()))):
+        need(f'id="{name}"' in home, f"home.js needs #{name}")
     for path in [*DIST.rglob("*.html"), *DIST.glob("*.js"), *DIST.glob("*.css")]:
         text = path.read_text()
         if path.suffix == ".html":

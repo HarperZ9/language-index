@@ -1,17 +1,20 @@
 # Language Index
 
-83 programming languages, ranked on the same 96 programs.
+83 programming languages, ranked for coding agents on the same 96 programs.
 
 **[language-index.parkerrhunt.workers.dev](https://language-index.parkerrhunt.workers.dev/)**
 
 Every language runs the same small programs on one reserved core. Each gets a
-score for speed, memory and code size, measured against C, which sits at 50.
+score for what an agent pays for (run time, memory and tokens of code),
+measured against C, which sits at 50. It does not rank what people like to write.
 Every answer is checked, and every program, input and timing is published.
 
 On the site you can:
 
 - see the leaders for speed, memory and code size, and every language in one chart
-- sort and filter the full table, for all programs, one family or one program
+- choose which languages every chart shows, copy a link to that exact view, and download any chart as an image or as CSV
+- compare two languages head to head, and plot any two measures with their Pareto frontier
+- sort and search the full table, for all programs, one family or one program
 - open a language to see its version, links, all 96 results and its code
 - put two languages side by side, down to the same program in both
 

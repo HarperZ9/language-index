@@ -190,6 +190,8 @@ TERMINAL = ('<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" 
             'stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 4 4-4 4"/><path d="M12 16h7"/></svg>')
 PLUS = ('<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" '
         'stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>')
+SEARCH = ('<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" '
+          'stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>')
 THEME = ('<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" '
          'stroke-width="1.6"/><path fill="currentColor" d="M12 3.5a8.5 8.5 0 0 1 0 17z"/></svg>')
 
@@ -265,8 +267,9 @@ class Builder:
         outputs = f"{s['launches'] * s['batch']:,} answers checked"
         body = f"""
 <section class="intro">
-<h1>The same {s["programs"]} programs in {s["languages"]} languages</h1>
-<p class="lede">Ranked on speed, memory and how much code it takes. C is fixed at 50.</p>
+<p class="eyebrow">For coding agents, not for people</p>
+<h1>Which language should your agent write?</h1>
+<p class="lede">{s["languages"]} languages on the same {s["programs"]} programs, ranked on what an agent pays for: run time, memory and tokens of code. It does not rank what people like to write. C is fixed at 50.</p>
 <p class="meta"><span>Edition {s["edition"]}</span><span>{s["date"]}</span><span>{s["launches"]:,} timed runs</span><span>{outputs}</span></p>
 <p class="actions"><button class="btn primary" type="button" id="run-open" aria-expanded="false" aria-controls="run">{TERMINAL}Run it locally</button><a class="btn" href="submit/">{PLUS}Add a language</a></p>
 <div class="runbox" id="run" hidden>
@@ -286,24 +289,43 @@ class Builder:
 <div><h2 id="chart-title">Language Index</h2><p id="chart-note" class="sub"></p></div>
 <div class="seg" id="chart-measure" role="tablist" aria-label="Measure"></div>
 </div>
-<div class="scroller" id="chart" tabindex="0" aria-label="All languages, best first. Scroll sideways."></div>
+<div class="toolbar"><div id="chart-select"></div><div class="kit" id="chart-tools"></div></div>
+<div class="scroller" id="chart" tabindex="0" aria-label="The chosen languages, best first. Scroll sideways."></div>
+</section>
+<section class="panel" id="versus-panel">
+<div class="panel-head">
+<div><h2>Head to head</h2><p class="sub" id="versus-note"></p></div>
+<div class="kit" id="versus-tools"></div>
+</div>
+<div class="pick" id="versus-pick"></div>
+<div class="duo" id="versus-rows"></div>
+<p class="sub more"><a id="versus-more" href="compare/">Every kind of program and the code side by side</a></p>
+</section>
+<section class="panel" id="frontier-panel">
+<div class="panel-head">
+<div><h2>Pareto frontier: <span id="frontier-title"></span></h2><p class="sub" id="frontier-note"></p></div>
+</div>
+<div class="toolbar">
+<label class="select named"><span>Vertical</span><select id="axis-y"></select></label>
+<label class="select named"><span>Horizontal</span><select id="axis-x"></select></label>
+<div class="select named"><span>Frontier</span><div class="seg" id="front-mode" role="tablist" aria-label="Frontier"></div></div>
+<div id="frontier-select"></div>
+<div class="kit" id="frontier-tools"></div>
+</div>
+<div id="frontier" class="plot"></div>
 </section>
 <section class="panel" id="board-panel">
 <div class="panel-head">
 <div><h2>Leaderboard</h2><p class="sub" id="board-note"></p></div>
-<div class="controls">
-<label class="select"><span class="sr">Programs</span><select id="scope"></select></label>
-<label class="search inline"><span class="sr">Filter</span><input id="filter" type="search" placeholder="Filter" autocomplete="off" spellcheck="false"></label>
 </div>
+<div class="toolbar">
+<label class="search big"><span class="sr">Search the leaderboard</span>{SEARCH}<input id="filter" type="search" placeholder="Search languages: rust, go, zig" autocomplete="off" spellcheck="false"><span class="count" id="board-count" aria-live="polite"></span></label>
+<label class="select"><span class="sr">Programs</span><select id="scope"></select></label>
+<div id="board-select"></div>
+<div class="kit" id="board-tools"></div>
 </div>
 <div class="table-wrap"><table class="board" id="board"><thead></thead><tbody></tbody></table></div>
-<p class="sub" id="board-empty" hidden>No language matches.</p>
-</section>
-<section class="panel" id="frontier-panel">
-<div class="panel-head">
-<div><h2>Speed against code size</h2><p class="sub">Down and left is better. The line joins the languages nothing else beats on both.</p></div>
-</div>
-<div id="frontier" class="plot"></div>
+<p class="blank" id="board-empty" hidden></p>
 </section>
 <section class="notes">
 <details id="not-measured"><summary>{len(self.data["excluded"])} languages from agentlanguages.dev were not measured</summary><div id="excluded"></div></details>
@@ -312,9 +334,9 @@ class Builder:
         inline = dict(langs=self.data["langs"], summary=s, families=list(self.data["families"]),
                       programs=self.data["programs"], excluded=self.data["excluded"])
         return self.shell(
-            title="Language Index: 83 languages on the same 96 programs".replace("83", str(s["languages"])).replace("96", str(s["programs"])),
-            description=f"{s['languages']} programming languages ranked on speed, memory and source size across the same {s['programs']} programs. Read every program and every result.",
-            body=body, depth=0, page="home", scripts=("home.js",), inline=inline)
+            title=f"Language Index: {s['languages']} programming languages ranked for coding agents",
+            description=f"Which language should an AI agent write? {s['languages']} languages on the same {s['programs']} programs, ranked on run time, memory and tokens of code. Read every program and every result.",
+            body=body, depth=0, page="home", scripts=("shot.js", "home.js"), inline=inline)
 
     def language(self, name):
         d = self.data["details"][name]

@@ -48,12 +48,22 @@ const LI = (() => {
   }
 
   // rows: [{lang, v}] where v is the seven-value row. Sorted here, best first.
+  // opts.base is C's row, so the scores hold when C itself is not among the rows.
   function chart(box, rows, measure, opts = {}) {
-    const c = rows.find(r => r.lang.n === "C").v;
+    const c = opts.base || rows.find(r => r.lang.n === "C").v;
     const order = rows.map(r => ({ ...r, s: measure.score(r.v, c) })).sort((a, b) => b.s - a.s);
     const shown = opts.limit ? order.slice(0, opts.limit) : order;
+    if (!shown.length) {
+      box.replaceChildren(el("p", { class: "blank" }, "No languages are selected. ",
+        el("button", { class: "linkish", type: "button", text: "Show all", onclick: () => picked.set(() => true) })));
+      return [];
+    }
     const top = Math.max(50, ...shown.map(r => r.s));
-    const cols = el("div", { class: "cols", style: `--ref:${(50 / top).toFixed(4)}` }, el("div", { class: "ref" }));
+    const look = opts.look || {};
+    const cols = el("div", {
+      class: "cols" + (!opts.limit && shown.length <= 24 ? " few" : "") + (look.values === false ? " novals" : "") + (look.ref === false ? " noref" : ""),
+      style: `--ref:${(50 / top).toFixed(4)}` + (look.label ? `;--label:${look.label}px` : ""),
+    }, el("div", { class: "ref" }));
     for (const { lang, v, s } of shown) {
       cols.append(el("a", {
         class: "col" + (lang.n === "C" ? " base" : ""), href: root + "languages/" + lang.s + "/",
@@ -66,6 +76,7 @@ const LI = (() => {
     }
     box.replaceChildren(cols);
     box.scrollLeft = 0;
+    return shown;
   }
 
   function tabs(box, items, current, pick) {
@@ -75,13 +86,33 @@ const LI = (() => {
     })));
   }
 
+  // What people type for a language that is spelled another way.
+  const alias = {
+    "JavaScript": "js node ecmascript", "TypeScript": "ts", "Python": "py", "Go": "golang", "C++": "cpp cplusplus",
+    "C#": "csharp cs dotnet", "F#": "fsharp", "Visual Basic (.NET)": "vb vbnet", "Objective-C": "objc",
+    "Bash/Shell": "sh shell", "Common Lisp": "lisp cl", "Blood (bawk)": "awk", "Scheme": "chez", "Rust": "rs", "Ruby": "rb",
+  };
+  // A term of one or two letters must start a word, so "c" finds C and not every name with a c in it.
+  function matches(lang, text) {
+    const terms = text.toLowerCase().split(",").map(t => t.trim()).filter(Boolean);
+    if (!terms.length) return true;
+    const words = (lang.n + " " + (alias[lang.n] || "")).toLowerCase();
+    return terms.some(t => t.length < 3 ? words.split(/[^a-z0-9+#]+/).some(w => w.startsWith(t)) : words.includes(t));
+  }
+  // Exact name first, then names that start with the text, then the rest in ranking order.
+  function nearest(langs, text) {
+    const q = text.trim().toLowerCase();
+    const grade = l => l.n.toLowerCase() === q ? 0 : l.n.toLowerCase().startsWith(q) ? 1 : 2;
+    return langs.filter(l => matches(l, q)).sort((a, b) => grade(a) - grade(b));
+  }
+
   // One suggestion list, used as a search field and as a logo dropdown.
   function suggest(input, host, langs, choose, opts = {}) {
     let pop = null, at = 0, found = [];
     const close = () => { if (pop) pop.remove(); pop = null; input.setAttribute("aria-expanded", "false"); };
     function draw() {
       const q = input.value.trim().toLowerCase();
-      found = langs().filter(l => !q || l.n.toLowerCase().includes(q)).slice(0, opts.max || 60);
+      found = nearest(langs(), q).slice(0, opts.max || 60);
       at = Math.min(at, Math.max(found.length - 1, 0));
       if (!pop) { pop = el("div", { class: opts.inline ? "list" : "pop", role: "listbox" }); host.append(pop); }
       input.setAttribute("aria-expanded", "true");
@@ -147,6 +178,191 @@ const LI = (() => {
       el("header", {}, el("strong", {}, logo(lang), lang.n), el("span", { text: title }), el("span", { class: "grow" }), ...links, copy), pre);
   }
 
+  // Icons ---------------------------------------------------------------------
+  const ICONS = {
+    settings: '<path d="M4 7h9m5 0h2M4 17h3m5 0h8"/><circle cx="15.5" cy="7" r="2.3"/><circle cx="9.5" cy="17" r="2.3"/>',
+    link: '<path d="M10.5 13.5a4 4 0 0 0 5.6 0l3-3a4 4 0 0 0-5.6-5.6l-1.2 1.2"/><path d="M13.5 10.5a4 4 0 0 0-5.6 0l-3 3a4 4 0 0 0 5.6 5.6l1.2-1.2"/>',
+    image: '<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.5"/><path d="m4.5 17.5 4.7-4.7 3.3 3.3 2.6-2.6 4.4 4.4"/>',
+    data: '<path d="M12 4v10.5m0 0-4-4m4 4 4-4M5 19.5h14"/>',
+    check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+    down: '<path d="m7 10 5 5 5-5"/>',
+    search: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/>',
+    swap: '<path d="M7 8h12m0 0-3-3m3 3-3 3M17 16H5m0 0 3-3m-3 3 3 3"/>',
+    left: '<path d="m14 7-5 5 5 5"/>',
+    right: '<path d="m10 7 5 5-5 5"/>',
+  };
+  function icon(name) {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    for (const [k, v] of Object.entries({ viewBox: "0 0 24 24", width: 16, height: 16, fill: "none", stroke: "currentColor",
+      "stroke-width": 1.8, "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" })) svg.setAttribute(k, v);
+    svg.innerHTML = ICONS[name];
+    return svg;
+  }
+
+  // A square icon button with its name on hover. run() may return a short word to show as done.
+  function tool(name, label, run) {
+    const button = el("button", { class: "tool", type: "button", "aria-label": label, "data-tip": label }, icon(name));
+    button.addEventListener("click", async () => {
+      if (button.classList.contains("busy")) return;
+      button.classList.add("busy");
+      const done = await run(button);
+      button.classList.remove("busy");
+      if (!done) return;
+      // A failure keeps its icon: the check is only for work that happened.
+      const failed = done.startsWith("Could not");
+      if (!failed) button.replaceChildren(icon("check"));
+      button.dataset.tip = done;
+      button.classList.add(failed ? "failed" : "done");
+      setTimeout(() => { button.replaceChildren(icon(name)); button.dataset.tip = label; button.classList.remove("done", "failed"); }, failed ? 2600 : 1500);
+    });
+    return button;
+  }
+  async function copyText(text) {
+    try { await navigator.clipboard.writeText(text); return true; } catch { return false; }
+  }
+  function download(name, blob) {
+    const a = el("a", { href: URL.createObjectURL(blob), download: name });
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  }
+  function csv(name, head, rows) {
+    const cell = v => /[",\n]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : String(v);
+    download(name, new Blob([[head, ...rows].map(r => r.map(cell).join(",")).join("\n") + "\n"], { type: "text/csv" }));
+  }
+
+  // Which languages the charts and the leaderboard show. Kept for the visit, and carried by a copied link.
+  const picked = (() => {
+    const all = data.langs || [];
+    const known = s => all.some(l => l.s === s);
+    const query = new URLSearchParams(location.search);
+    const watchers = new Set();
+    let hidden = new Set();
+    if (query.get("only")) {
+      const keep = new Set(query.get("only").split(","));
+      hidden = new Set(all.filter(l => !keep.has(l.s)).map(l => l.s));
+    } else if (query.get("hide")) hidden = new Set(query.get("hide").split(",").filter(known));
+    else try { hidden = new Set(JSON.parse(sessionStorage.getItem("hidden") || "[]").filter(known)); } catch {}
+    function changed() {
+      try { sessionStorage.setItem("hidden", JSON.stringify([...hidden])); } catch {}
+      watchers.forEach(fn => fn());
+    }
+    return {
+      all,
+      has: l => !hidden.has(l.s),
+      hidden: slug => hidden.has(slug),
+      list: () => all.filter(l => !hidden.has(l.s)),
+      count: () => all.length - hidden.size,
+      set(keep) { hidden = new Set(all.filter(l => !keep(l)).map(l => l.s)); changed(); },
+      toggle(l) { if (!hidden.delete(l.s)) hidden.add(l.s); changed(); },
+      // The shorter of the two lists goes in a link.
+      query() {
+        if (!hidden.size) return "";
+        const shown = all.filter(l => !hidden.has(l.s)).map(l => l.s);
+        return shown.length <= hidden.size ? "only=" + shown.join(",") : "hide=" + [...hidden].join(",");
+      },
+      watch(fn) { watchers.add(fn); },
+    };
+  })();
+
+  // A panel that opens under its button and closes on Escape or a press outside.
+  function popover(wrap, button, build) {
+    let pop = null;
+    const outside = e => { if (!wrap.contains(e.target)) close(); };
+    const key = e => { if (e.key === "Escape") { close(); button.focus(); } };
+    function close() {
+      if (!pop) return;
+      pop.remove(); pop = null;
+      button.setAttribute("aria-expanded", "false");
+      removeEventListener("pointerdown", outside, true);
+      wrap.removeEventListener("keydown", key);
+    }
+    button.setAttribute("aria-expanded", "false");
+    button.addEventListener("click", () => {
+      if (pop) return close();
+      pop = build(close);
+      wrap.append(pop);
+      button.setAttribute("aria-expanded", "true");
+      addEventListener("pointerdown", outside, true);
+      wrap.addEventListener("keydown", key);
+      const first = pop.querySelector("input,button,select");
+      if (first) first.focus();
+    });
+    return { close, redraw: () => { if (pop) { const next = build(close); pop.replaceWith(next); pop = next; } } };
+  }
+
+  // "40 of 83 languages": search, tick and untick, or take a preset.
+  function selector(host) {
+    const { all } = picked;
+    const wrap = el("div", { class: "picker free" });
+    const button = el("button", { class: "btn sel", type: "button", "aria-haspopup": "dialog" });
+    const label = () => {
+      button.replaceChildren(el("span", { text: `${picked.count()} of ${all.length} languages` }), icon("down"));
+      button.classList.toggle("on", picked.count() !== all.length);
+    };
+    let refresh = () => {};
+    popover(wrap, button, () => {
+      const input = el("input", { type: "search", placeholder: "Search languages", autocomplete: "off", spellcheck: "false", "aria-label": "Search languages" });
+      const list = el("div", { class: "checks" });
+      const draw = () => {
+        const found = all.filter(l => matches(l, input.value));
+        list.replaceChildren(...(found.length ? found.map(l => {
+          const box = el("input", { type: "checkbox", value: l.s });
+          box.checked = picked.has(l);
+          box.addEventListener("change", () => picked.toggle(l));
+          return el("label", {}, box, logo(l), el("span", { text: l.n }), el("small", { text: "#" + l.r }));
+        }) : [el("div", { class: "none", text: "No language matches" })]));
+      };
+      const preset = (text, keep) => el("button", { class: "chip", type: "button", text, onclick: () => { picked.set(keep); draw(); } });
+      input.addEventListener("input", draw);
+      refresh = () => { for (const box of list.querySelectorAll("input")) box.checked = !picked.hidden(box.value); };
+      draw();
+      return el("div", { class: "pop wide", role: "dialog", "aria-label": "Choose languages" }, input,
+        el("div", { class: "chips" }, preset("Top 10", l => l.r <= 10), preset("Top 25", l => l.r <= 25),
+          preset("All", () => true), preset("None", () => false)), list);
+    });
+    picked.watch(() => { label(); refresh(); });
+    label();
+    wrap.append(button);
+    host.append(wrap);
+  }
+
+  // A scroll bar that is always there to see and grab, with a step button at each end.
+  function rail(box) {
+    const thumb = el("i");
+    const track = el("div", { class: "track" }, thumb);
+    const step = dir => el("button", { class: "tool", type: "button", "aria-label": dir < 0 ? "Scroll left" : "Scroll right",
+      onclick: () => box.scrollBy({ left: dir * box.clientWidth * 0.8, behavior: "smooth" }) }, icon(dir < 0 ? "left" : "right"));
+    const back = step(-1), on = step(1);
+    const bar = el("div", { class: "rail" }, back, track, on);
+    function place() {
+      const span = box.scrollWidth - box.clientWidth;
+      bar.hidden = span <= 1;
+      if (bar.hidden) return;
+      const size = Math.max(box.clientWidth / box.scrollWidth, 0.06);
+      thumb.style.width = (size * 100).toFixed(2) + "%";
+      thumb.style.left = (box.scrollLeft / span * (1 - size) * 100).toFixed(2) + "%";
+      back.disabled = box.scrollLeft <= 0;
+      on.disabled = box.scrollLeft >= span - 1;
+    }
+    let grab = null;
+    thumb.addEventListener("pointerdown", e => { grab = { x: e.clientX, left: box.scrollLeft }; thumb.setPointerCapture(e.pointerId); e.preventDefault(); });
+    thumb.addEventListener("pointermove", e => {
+      if (grab) box.scrollLeft = grab.left + (e.clientX - grab.x) * box.scrollWidth / track.clientWidth;
+    });
+    thumb.addEventListener("pointerup", () => { grab = null; });
+    track.addEventListener("pointerdown", e => {
+      if (e.target !== track) return;
+      const at = (e.clientX - track.getBoundingClientRect().left) / track.clientWidth;
+      box.scrollTo({ left: at * box.scrollWidth - box.clientWidth / 2, behavior: "smooth" });
+    });
+    box.addEventListener("scroll", place, { passive: true });
+    new ResizeObserver(place).observe(box);
+    box.after(bar);
+    return place;
+  }
+
   const cache = new Map();
   function load(path) {
     if (!cache.has(path)) cache.set(path, fetch(root + "data/" + path).then(r => { if (!r.ok) throw new Error(path); return r.json(); }));
@@ -178,5 +394,6 @@ const LI = (() => {
     setTimeout(() => { button.textContent = "Copy"; }, 1400);
   });
 
-  return { root, data, el, fmt, against, measures, values, logo, chart, tabs, suggest, picker, code, load };
+  return { root, data, el, fmt, against, measures, values, logo, chart, tabs, suggest, picker, code, load,
+    icon, tool, copyText, download, csv, picked, popover, selector, rail, matches };
 })();
