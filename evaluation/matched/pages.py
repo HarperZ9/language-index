@@ -165,6 +165,8 @@ def headline(path, page, data):
         if note := batch_note(data, local=True):
             heading += f'<p>{note}</p>'
         heading += skipped(data.get("excluded", []))
+        heading += ('<p>The index now has its own site, with every program and its code: '
+                    '<a href="https://language-index.parkerrhunt.workers.dev/">Language Index</a>.</p>')
         return replace_between(
             page, "<!-- matched:begin -->", "<!-- matched:end -->", heading
         )
@@ -177,7 +179,8 @@ def headline(path, page, data):
         f'<h2 id="matched-title">{tasks} programs. <span>{count} implementations.</span></h2>'
         "<p>Each implementation runs the same algorithms on the same inputs. "
         'Time, peak memory and source tokens count equally. C sets the baseline at 50 points.</p>'
-        '<div class="bench-links"><a href="leaderboard.html#matched">Overall leaderboard</a>'
+        '<div class="bench-links"><a href="https://language-index.parkerrhunt.workers.dev/">Language Index site</a>'
+        '<a href="leaderboard.html#matched">Overall leaderboard</a>'
         '<a href="leaderboard.html#pareto">Pareto frontier</a><a href="leaderboard.html#compare">Head to head</a>'
         '<a href="leaderboard.html#run">Run locally</a></div>'
         f'<p class="small caption"><time datetime="{date}">{when}</time> UTC · Metal {latest["revision"][:8]} · One Linux machine</p>'

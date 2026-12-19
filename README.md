@@ -1,6 +1,6 @@
 # Language Index
 
-83 programming languages, ranked for coding agents on the same 96 programs.
+84 programming languages, ranked for coding agents on the same 96 programs.
 
 **[language-index.parkerrhunt.workers.dev](https://language-index.parkerrhunt.workers.dev/)**
 

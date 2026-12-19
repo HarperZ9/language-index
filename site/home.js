@@ -376,10 +376,10 @@
     const note = () => {
       const { ax, ay, count } = scene;
       const where = `${ay.up ? "Up" : "Down"} and ${ax.up ? "right" : "left"} is better.`;
-      const some = count === 1 ? "the one language" : `the ${count} languages`;
+      if (count === 1) return `${where} ${scene.points.find(p => p.front).l.n} alone is unbeaten on ${state.front === "all" ? "speed, memory and code size together" : "both"}.`;
       return state.front === "all"
-        ? `${where} Ringed: ${some} nothing else beats on speed, memory and code size together.`
-        : `${where} The line joins ${some} nothing else beats on both.`;
+        ? `${where} Ringed: the ${count} languages nothing else beats on speed, memory and code size together.`
+        : `${where} The line joins the ${count} languages nothing else beats on both.`;
     };
     const ns = "http://www.w3.org/2000/svg";
     const s = (tag, attrs, text) => { const e = document.createElementNS(ns, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; };
