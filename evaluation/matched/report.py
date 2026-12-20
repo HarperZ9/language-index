@@ -45,7 +45,7 @@ def require(ok, what):
 
 def validate(data):
     edition = data["protocol"].get("edition", 1)
-    require(type(edition) is int and edition in (1, 2, 3, 4, 5, 6, 7, EDITION), "edition")
+    require(type(edition) is int and edition in (1, 2, 3, 4, 5, 6, 7, 8, EDITION), "edition")
     manifest, plans = specification(edition)
     require(data["protocol"] == manifest and data["env"] == ENV, "protocol")
     require(set(data["entries"]) == set(plans), "implementation set")
@@ -84,8 +84,9 @@ def validate(data):
         version = f"Fire {fire.VERSION} (native, system dialect)"
         require(info["version"] == version and info["tool"] == info["artifact"], "Fire")
     if edition >= 5:
+        omega_version = omega.NEXT_VERSION if edition >= 9 else omega.VERSION
         for lang, version in (
-            ("Omega", f"Omega {omega.VERSION} (native, OM-2)"),
+            ("Omega", f"Omega {omega_version} (native, OM-2)"),
             ("Koru", f"Koru {koru.VERSION} ({koru.COMMIT[:9]}, Zig {koru.ZIG}, ReleaseFast)"),
         ):
             info = data["entries"][lang]

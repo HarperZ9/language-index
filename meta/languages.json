@@ -508,5 +508,57 @@
  "With": {
   "logo": "with.svg",
   "color": "#78e0c6"
+ },
+ "Goose": {
+  "site": "https://github.com/aardappel/goose",
+  "source": "https://github.com/aardappel/goose",
+  "license": "Apache-2.0",
+  "logo": "goose.png",
+  "color": null
+ },
+ "Ultraviolet": {
+  "site": "https://ultraviolet-lang.org/",
+  "source": "https://github.com/blacklight-foundation/ultraviolet",
+  "license": "Apache-2.0",
+  "logo": "ultraviolet.svg",
+  "color": "#8b5cf6"
+ },
+ "VibeLang": {
+  "impl": "Node.js",
+  "site": "https://vibelang.sh/",
+  "source": "https://github.com/smithersai/vibelang",
+  "license": "Apache-2.0",
+  "logo": "vibelang.svg",
+  "color": "#3a756b"
+ },
+ "Idris": {
+  "impl": "Idris 2 on Chez Scheme",
+  "site": "https://www.idris-lang.org/",
+  "source": "https://github.com/idris-lang/Idris2",
+  "license": "BSD-3-Clause",
+  "logo": "idris.png",
+  "color": "#c0101c"
+ },
+ "F*": {
+  "impl": "OCaml extraction",
+  "site": "https://fstar-lang.org/",
+  "source": "https://github.com/FStarLang/FStar",
+  "license": "Apache-2.0",
+  "logo": "fstar.png",
+  "color": "#d42027"
+ },
+ "Sweat": {
+  "site": "https://sweat.sh/",
+  "source": "https://github.com/taserob/sweat-lang",
+  "license": "MIT",
+  "logo": "sweat.svg",
+  "color": "#7fa31d"
+ },
+ "BuildLang": {
+  "site": "https://harperz9.github.io/buildlang.html",
+  "source": "https://github.com/HarperZ9/buildlang",
+  "license": "AGPL-3.0",
+  "logo": "buildlang.png",
+  "color": null
  }
 }

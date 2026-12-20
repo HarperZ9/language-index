@@ -77,6 +77,7 @@ def channel(lang, args):
 
 
 SHORT = 8  # The first edition that measures Metal's short procedures.
+OMEGA_UPDATE = 9  # The first edition that prepares Omega 4c2401362 with binary-search dispatch.
 
 
 def files(lang, edition=None):
@@ -85,6 +86,9 @@ def files(lang, edition=None):
         return files("AWK")
     if lang == "Metal" and (edition is None or edition >= SHORT):
         return {"Suite.kn": source(lang)}
+    if lang == "Omega":
+        # Editions 5 to 8 measured the linear dispatch, later ones search in halves.
+        return {"Suite.om": omega.source(edition=edition)}
     if lang not in ADDED:
         return original.files(lang)
     if lang in CATALOGUE:
@@ -126,7 +130,7 @@ def plan(lang, edition=None):
     return dict(
         build=BUILD.get(ext),
         run=RUN.get(ext, "./suite"),
-        sources={file: sha(text.encode()) for file, text in files(lang).items()},
+        sources={file: sha(text.encode()) for file, text in files(lang, edition).items()},
     )
 
 
@@ -143,7 +147,7 @@ def metal(root):
     return info, [str(d / "suite")]
 
 
-def build(root, lang):
+def build(root, lang, edition=None):
     if lang == "Metal":
         return metal(root)
     if lang not in ADDED:
@@ -151,8 +155,8 @@ def build(root, lang):
     ext = LANGS[lang]
     d = root / ext
     d.mkdir()
-    info = plan(lang)
-    for path, text in files(lang).items():
+    info = plan(lang, edition)
+    for path, text in files(lang, edition).items():
         (d / path).write_text(text)
     if lang in CATALOGUE:
         module = CATALOGUE[lang]
@@ -165,7 +169,10 @@ def build(root, lang):
         return info, cmd
     if lang in FUNCTIONAL or lang in NATIVE:
         native = NATIVE.get(lang)
-        info["version"] = native.build(d) if native else functional_build.build(lang, d)
+        if lang == "Omega":
+            info["version"] = omega.build(d, edition=edition)
+        else:
+            info["version"] = native.build(d) if native else functional_build.build(lang, d)
         info["artifact"] = info["tool"] = sha((d / "suite").read_bytes())
         return info, [str(d / "suite")]
     if ext == "kova":

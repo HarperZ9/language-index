@@ -29,6 +29,10 @@ The website serves these files locally. The navigation uses the white [GitHub In
 * [Hale](https://hale-lang.org/favicon.svg) uses its site icon. It sits on a dark tile so it stays visible on the light theme.
 * [Sigil](https://github.com/goodnasubi/sigil/blob/f0157b4a4f424a362ce2e234d7d695539cd9c8fe/index.html#L15) and [With](https://withlang.org/) use the icons written into their site pages.
 * [Rattle](https://github.com/anthropics/rattle) publishes no mark of its own, so it uses the [avatar](https://avatars.githubusercontent.com/u/76263028?v=4&s=96) of its [organization](https://github.com/anthropics).
+* [Goose](https://github.com/aardappel/goose/blob/be0d98b28070d8b6538fd9ea295ee9ea14f0747d/docs/logo/logo_black_fg_white_bg_square.png) uses its project logo, scaled to 96 pixels.
+* [Ultraviolet](https://ultraviolet-lang.org/favicon.svg) and [VibeLang](https://vibelang.sh/icon.svg) use their site icons.
+* [Sweat](https://sweat.sh/assets/icons/sweat-drop.svg) uses its site icon, and [BuildLang](https://github.com/HarperZ9/buildlang/blob/225612c657df913cb8c3a5bc43d4599262cab9fe/editors/vscode/icons/icon.png) uses its editor icon, scaled to 96 pixels.
+* [Idris](https://github.com/idris-lang) and [F\*](https://github.com/FStarLang) use the avatars of their GitHub organizations, [Idris](https://avatars.githubusercontent.com/u/5552910?s=96) and [F\*](https://avatars.githubusercontent.com/u/7689927?s=96).
 * [SEMAPRAX](https://github.com/wavect/semaprax) uses the [avatar](https://avatars.githubusercontent.com/u/47505194?v=4&s=96) of its [organization](https://github.com/wavect).
 * [Lumen](https://github.com/alliecatowo/lumen/blob/89d81013dc5486bd66ba0b5023007c123350de19/docs/public/logo.svg) uses its project logo, and [ilo](https://ilo-lang.ai/favicon.svg) uses its site icon.
 * [Prove](https://code.botwork.se/Botwork/prove/src/commit/ba22fd6d2807337c0624b347a8018cfd7dd4077d/docs/assets/icon.png) uses the icon from its documentation, which is under the [Apache-2.0 license](https://code.botwork.se/Botwork/prove/src/commit/ba22fd6d2807337c0624b347a8018cfd7dd4077d/docs/LICENSE).

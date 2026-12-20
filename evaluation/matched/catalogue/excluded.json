@@ -12,6 +12,12 @@
   "reason": "loom run always prints the VM's variable dictionary after the output, and loops exist only as recursion, which stops near 190 calls."
  },
  {
+  "name": "Bend",
+  "url": "https://github.com/HigherOrderCO/Bend",
+  "group": "cannot run the study",
+  "reason": "Its only integer type is the unsigned 32-bit U32 (Nat is a unary Zero and Succ type), and 20 of the 96 programs need negative values or values past 2^32."
+ },
+ {
   "name": "Canlang",
   "url": "https://agentlanguages.dev/languages/canlang/",
   "group": "not a language",

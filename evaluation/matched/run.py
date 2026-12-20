@@ -32,8 +32,11 @@ BLOCKS = 4
 COPIES = 4
 
 
-EDITION = 8
-SIXTH = {k: v for k, v in LANGS.items() if k != "Rattle"}
+EDITION = 9
+# Edition 9 adds these entries and moves Omega to its committed compiler.
+NINTH = ("Sweat", "BuildLang", "Goose", "Ultraviolet", "VibeLang", "Idris", "F*")
+EIGHTH = {k: v for k, v in LANGS.items() if k not in NINTH}
+SIXTH = {k: v for k, v in EIGHTH.items() if k != "Rattle"}
 FIFTH = {k: v for k, v in LANGS.items() if k not in CATALOGUE}
 FOURTH = {k: v for k, v in FIFTH.items() if k not in ("Omega", "Koru")}
 THIRD = {k: v for k, v in FOURTH.items() if k != "Fire"}
@@ -41,10 +44,10 @@ SECOND = {k: v for k, v in THIRD.items() if k not in ("Alien", "Gig")}
 
 
 def field_for(edition):
-    if type(edition) is not int or edition not in (1, 2, 3, 4, 5, 6, 7, EDITION):
+    if type(edition) is not int or edition not in (1, 2, 3, 4, 5, 6, 7, 8, EDITION):
         raise ValueError("unknown edition")
     # Edition 8 keeps the edition 7 field and changes the Metal port and the memory reading.
-    return {1: ORIGINAL, 2: SECOND, 3: THIRD, 4: FOURTH, 5: FIFTH, 6: SIXTH, 7: LANGS, EDITION: LANGS}[edition]
+    return {1: ORIGINAL, 2: SECOND, 3: THIRD, 4: FOURTH, 5: FIFTH, 6: SIXTH, 7: EIGHTH, 8: EIGHTH, EDITION: LANGS}[edition]
 
 
 def schedule(edition=EDITION):
@@ -170,6 +173,24 @@ def protocol(edition=EDITION):
             manifest["scripts"][name] = sha((HERE / name).read_bytes())
         manifest["scripts"][PEAK.name] = sha(PEAK.read_bytes())
         manifest["memory"] = "exact peak from VmHWM at exit, one untimed launch per trial"
+    if 5 <= edition <= 8:
+        # Editions 5 to 8 measured the released Omega compiler dbc6fed8c.
+        manifest["scripts"]["omega.py"] = (
+            "1827be28e67ae862476b0615a075910891c7a070f691a6cfcbc4db6b560ebdda"
+        )
+    if edition in (7, 8):
+        manifest["scripts"]["catalogue/__init__.py"] = (
+            "cdbe4b483077b91be52f7959798386daeb8bf8341b86086ad955bf88b2d142b4"
+        )
+    if edition == 8:
+        # Edition 8 collector at 6b8b66f8.
+        manifest["scripts"].update({
+            "run.py": "966793cd3a3fe5feee71e570a60ef49ddabfecb5561e09a8758ea589b9f7a4a7",
+            "ports.py": "96c8c124e3114b268f03c350e334aac2481d8d9f1854d0e77a71b7643f9071d2",
+            "toolchains.py": "15d2219fd3e6a79c3a4a2731d8a676efa4373e8c25240d146eed1b510679ecba",
+        })
+    if edition >= 9:
+        manifest["scripts"]["edition9.md"] = sha((HERE / "edition9.md").read_bytes())
     return manifest
 
 

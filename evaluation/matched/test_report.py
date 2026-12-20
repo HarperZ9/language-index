@@ -37,15 +37,15 @@ class Statistics(unittest.TestCase):
         )
 
     def test_expanded_field(self):
-        self.assertEqual(len(LANGS), 84)
-        self.assertEqual(cutoff(24, 83), 3)
-        self.assertEqual(first_design(83), dict(families=46, needed=35, power=0.804799))
-        self.assertTrue(all(sensitivity(n, 83)["power"][0] < 0.8 for n in range(1, 46)))
+        self.assertEqual(len(LANGS), 91)
+        self.assertEqual(cutoff(24, 90), 3)
+        self.assertEqual(first_design(90), dict(families=46, needed=35, power=0.804799))
+        self.assertTrue(all(sensitivity(n, 90)["power"][0] < 0.8 for n in range(1, 46)))
         self.assertEqual(
-            [sensitivity(n, 83)["power"][0] for n in (82, 83)], [0.991759, 0.99024]
+            [sensitivity(n, 90)["power"][0] for n in (89, 90)], [0.992939, 0.995747]
         )
         self.assertEqual(
-            sensitivity(24, 83), dict(needed=21, power=[0.263862, 0.785738])
+            sensitivity(24, 90), dict(needed=21, power=[0.263862, 0.785738])
         )
         tied = {"Z": [1], "A": [1], "B": [2]}
         self.assertEqual(list(positions(tied).items()), [("A", 1), ("Z", 1), ("B", 3)])
@@ -54,7 +54,7 @@ class Statistics(unittest.TestCase):
         from .analysis import log_median
         values = [0.2] * 12 + [5] * 12
         self.assertEqual(log_median(values), 1)
-        self.assertEqual(paired(values, [1, 1], 83)["ratio"], 2.6)
+        self.assertEqual(paired(values, [1, 1], 90)["ratio"], 2.6)
         self.assertAlmostEqual(log_median([0.5, 4]) * log_median([2, 0.25]), 1)
 
     def test_guardrails(self):
@@ -168,8 +168,35 @@ class Design(unittest.TestCase):
         self.assertEqual(files("Koru"), {"Suite.k": koru.source(), "Suite.kz": koru.FACET})
         self.assertTrue(source("Koru").endswith(koru.FACET))
         notes = (Path(__file__).parent / "edition5.md").read_text()
-        for pin in (omega.ARCHIVE, omega.COMMIT, koru.COMMIT, koru.TARGET, koru.ZIG, koru.VERSION):
+        for pin in (omega.ARCHIVE, "dbc6fed8cab1574f59b485df4f5093f24cddff06", koru.COMMIT, koru.TARGET, koru.ZIG, koru.VERSION):
             self.assertIn(pin, notes)
+        ninth = (Path(__file__).parent / "edition9.md").read_text()
+        for pin in (omega.NEXT_COMMIT, omega.NEXT_COMPILER):
+            self.assertIn(pin, ninth)
+
+    def test_omega_edition9_port(self):
+        """Edition 9 prepares Omega 4c2401362 with binary-search dispatch; Editions 5-8 stay pinned."""
+        from . import omega
+        from .toolchains import files, plan
+
+        ed8 = omega.source(edition=8)
+        ed9 = omega.source(edition=9)
+        self.assertEqual(ed9, omega.source())
+        self.assertEqual(files("Omega"), {"Suite.om": ed9})
+        self.assertEqual(files("Omega", 8), {"Suite.om": ed8})
+        self.assertEqual(files("Omega", 9), {"Suite.om": ed9})
+        self.assertNotEqual(ed9, ed8)
+        self.assertIn("if lt k 48", ed9)
+        self.assertNotIn("if lt k 48", ed8)
+        chunks = omega.kernels()
+        self.assertEqual(list(chunks), list(TASKS))
+        for task in TASKS:
+            with self.subTest(task=task):
+                self.assertEqual(ed9.count(chunks[task]), 1)
+        self.assertNotEqual(plan("Omega", 9)["sources"], plan("Omega", 8)["sources"])
+        self.assertEqual(plan("Omega", 9)["sources"], plan("Omega")["sources"])
+        self.assertTrue(omega.NEXT_COMMIT.startswith(omega.NEXT_VERSION))
+        self.assertRegex(omega.NEXT_COMPILER, r"^[a-f0-9]{64}$")
 
     def test_metal_short_port(self):
         """Edition 8 measures short procedures. Earlier editions keep the port they measured."""
@@ -198,7 +225,8 @@ class Design(unittest.TestCase):
             self.assertFalse({"short.py", PEAK.name, "edition8.md"} & set(protocol(edition)["scripts"]))
             self.assertNotIn("memory", protocol(edition))
         self.assertEqual(plan("Metal", 8), plan("Metal"))
-        self.assertLessEqual({"short.py", PEAK.name, "edition8.md"}, set(protocol(8)["scripts"]))
+        for edition in (8, 9):
+            self.assertLessEqual({"short.py", PEAK.name, "edition8.md"}, set(protocol(edition)["scripts"]))
         formatter = Path("build/metalfmt")
         if formatter.exists():
             with tempfile.TemporaryDirectory() as folder:
@@ -395,9 +423,9 @@ class Publication(unittest.TestCase):
         older = [name for name, item in self.history.items() if item["edition"] == 1]
         self.assertTrue(older)
         self.assertEqual(self.history[older[0]]["implementations"], 19)
-        self.assertEqual(self.data["protocol"]["edition"], 8)
+        self.assertEqual(self.data["protocol"]["edition"], 9)
         self.assertEqual({(v["edition"], v["implementations"]) for v in self.history.values()},
-                         {(1, 19), (2, 42), (3, 44), (4, 45), (5, 47), (6, 83), (7, 84), (8, 84)})
+                         {(1, 19), (2, 42), (3, 44), (4, 45), (5, 47), (6, 83), (7, 84), (8, 84), (9, 91)})
         entries = self.data["entries"]
         self.assertEqual(entries["Blood (bawk)"]["sources"], entries["AWK"]["sources"])
         self.assertIn("release-fast", entries["ZeroLang"]["build"])
@@ -415,7 +443,7 @@ class Publication(unittest.TestCase):
         name = next(iter(self.history))
         raw = (RUNS / name).read_bytes()
         self.assertEqual(sha(raw), self.history[name]["sha256"])
-        self.assertEqual(len(json.loads(gzip.decompress(raw))["rows"]), 84 * 96 * 2 * 5)
+        self.assertEqual(len(json.loads(gzip.decompress(raw))["rows"]), 91 * 96 * 2 * 5)
         rows = self.data["rows"]
         original = fold(rows)
         altered = [[*r[:4], 10**15, *r[5:]] if r[2] < 0 else r for r in rows]
@@ -426,7 +454,7 @@ class Publication(unittest.TestCase):
         self.assertIsNone(fold(altered)["overall"][altered[index][3]][2])
         self.assertEqual(len(original["families"]), 24)
         self.assertEqual(set(original["tasks"]), set(TASKS))
-        self.assertEqual(len(original["tests"]), 83)
+        self.assertEqual(len(original["tests"]), 90)
 
     def test_artifacts(self):
         with zipfile.ZipFile(SITE / "matched-sources.zip") as files:
@@ -437,7 +465,7 @@ class Publication(unittest.TestCase):
             (SITE / "matched-data.js").read_text().split(" = ", 1)[1].rstrip(";\n")
         )
         self.assertTrue(set(SURVEY) <= report["groups"].keys())
-        self.assertEqual(report["measured"] * report["batch"], 84 * 96 * 2 * 4 * 160)
+        self.assertEqual(report["measured"] * report["batch"], 91 * 96 * 2 * 4 * 160)
         self.assertEqual(report["history"], self.history)
         for i, encoding in enumerate(report["encodings"]):
             with self.subTest(encoding=encoding):
@@ -479,7 +507,7 @@ class Publication(unittest.TestCase):
                 self.assertEqual(float(row["holm_p"]), result["adjusted"])
         for filename in ("leaderboard.html", "index.html"):
             page = (SITE / filename).read_text()
-            self.assertIn("96 programs. 84 implementations.", page.replace("<span>", "").replace("</span>", ""))
+            self.assertIn("96 programs. 91 implementations.", page.replace("<span>", "").replace("</span>", ""))
             self.assertIn(
                 "matched-data.js?v="
                 + sha((SITE / "matched-data.js").read_bytes())[:12],

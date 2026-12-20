@@ -15,6 +15,10 @@ VERSION = "dbc6fed8c"
 COMMIT = "dbc6fed8cab1574f59b485df4f5093f24cddff06"
 ARCHIVE = "aa65e0121d7698a980716ffd2949b920b9c32b227c93d2ddf15b5318cad87d65"
 COMPILER = "3b145ba1d8a82453fec5b542d2ae6ed8faf744eeb1d82cf19b41186249f73fcc"
+NEXT_VERSION = "4c2401362"
+NEXT_COMMIT = "4c2401362d56e58aaadd6ec9e7e11595bb326adb"
+NEXT_COMPILER = "8c1be04509e56faf54863b5a6c2f2663c5ad8dfce3b0b91f9682349a877a30f8"
+OMEGA_UPDATE = 9
 OPS = {
     ast.Add: "add",
     ast.Sub: "sub",
@@ -385,25 +389,62 @@ def dispatch():
     return "\n".join(lines) + "\n"
 
 
-def source():
-    driver = indent(DRIVER.replace("PICK", dispatch()))
+def _binary_branches(low, high, tasks):
+    if high - low <= 3:
+        lines = []
+        for i in range(low, high):
+            arg = "parse s" if tasks[i] in NUMERIC else "s"
+            lines += [f"if eq k {i}", f"ret q{i} {arg}", "end"]
+        return lines
+    mid = (low + high) // 2
+    return [
+        f"if lt k {mid}",
+        *_binary_branches(low, mid, tasks),
+        "else",
+        *_binary_branches(mid, high, tasks),
+        "end",
+    ]
+
+
+def binary_dispatch(low=0, high=None):
+    """Search the program number in halves, matching short.py dispatch()."""
+    tasks = list(TASKS)
+    if high is None:
+        high = len(tasks)
+    lines = ["fn pick k long s view uchar * to long", *_binary_branches(low, high, tasks), "exit 2", "end"]
+    return "\n".join(lines) + "\n"
+
+
+def source(edition=None):
+    # Like Metal's short procedures, no edition means the current one.
+    pick = binary_dispatch() if edition is None or edition >= OMEGA_UPDATE else dispatch()
+    driver = indent(DRIVER.replace("PICK", pick))
     return PREFIX + "\n" + "\n\n".join(kernels().values()) + "\n" + driver
 
 
-def build(folder):
-    """Compile with the released x86-64 Linux compiler after checking its digest."""
+def build(folder, edition=None):
+    """Compile with the pinned x86-64 Linux compiler for the edition after checking its digest."""
     if not os.environ.get("OMEGA_ROOT"):
-        raise ValueError("set OMEGA_ROOT to the compiler described in edition5.md")
-    compiler = Path(os.environ["OMEGA_ROOT"]).resolve(strict=True) / "omc"
-    if sha256(compiler.read_bytes()).hexdigest() != COMPILER:
-        raise ValueError(f"expected omc from Omega {VERSION}")
+        raise ValueError("set OMEGA_ROOT to the compiler described in edition9.md")
+    root = Path(os.environ["OMEGA_ROOT"]).resolve(strict=True)
+    if edition is None or edition >= OMEGA_UPDATE:
+        candidates = [root / "seed/out/omc-x86_64", root / "omc"]
+        compiler = next((p for p in candidates if p.is_file()), candidates[0])
+        if sha256(compiler.read_bytes()).hexdigest() != NEXT_COMPILER:
+            raise ValueError(f"expected omc from Omega {NEXT_VERSION}")
+        version = NEXT_VERSION
+    else:
+        compiler = root / "omc"
+        if sha256(compiler.read_bytes()).hexdigest() != COMPILER:
+            raise ValueError(f"expected omc from Omega {VERSION}")
+        version = VERSION
     code = (folder / "Suite.om").read_bytes()
     image = subprocess.run(
         [compiler], input=code, stdout=subprocess.PIPE, check=True, timeout=120
     )
     (folder / "suite").write_bytes(image.stdout)
     (folder / "suite").chmod(0o755)
-    return f"Omega {VERSION} (native, OM-2)"
+    return f"Omega {version} (native, OM-2)"
 
 
 if __name__ == "__main__":
