@@ -37,15 +37,15 @@ class Statistics(unittest.TestCase):
         )
 
     def test_expanded_field(self):
-        self.assertEqual(len(LANGS), 91)
-        self.assertEqual(cutoff(24, 90), 3)
-        self.assertEqual(first_design(90), dict(families=46, needed=35, power=0.804799))
-        self.assertTrue(all(sensitivity(n, 90)["power"][0] < 0.8 for n in range(1, 46)))
+        self.assertEqual(len(LANGS), 92)
+        self.assertEqual(cutoff(24, 91), 3)
+        self.assertEqual(first_design(91), dict(families=46, needed=35, power=0.804799))
+        self.assertTrue(all(sensitivity(n, 91)["power"][0] < 0.8 for n in range(1, 46)))
         self.assertEqual(
-            [sensitivity(n, 90)["power"][0] for n in (89, 90)], [0.992939, 0.995747]
+            [sensitivity(n, 91)["power"][0] for n in (89, 90)], [0.992939, 0.995747]
         )
         self.assertEqual(
-            sensitivity(24, 90), dict(needed=21, power=[0.263862, 0.785738])
+            sensitivity(24, 91), dict(needed=21, power=[0.263862, 0.785738])
         )
         tied = {"Z": [1], "A": [1], "B": [2]}
         self.assertEqual(list(positions(tied).items()), [("A", 1), ("Z", 1), ("B", 3)])
@@ -118,6 +118,18 @@ class Index(unittest.TestCase):
 
 
 class Design(unittest.TestCase):
+    def test_v_port(self):
+        from .catalogue import vlang
+        from .run import protocol
+
+        self.assertEqual(set(field_for(10)) - set(field_for(9)), {"V"})
+        self.assertNotIn("catalogue/vlang.py", protocol(9)["scripts"])
+        self.assertIn("catalogue/vlang.py", protocol(10)["scripts"])
+        self.assertEqual(list(vlang.kernels()), list(TASKS))
+        source = vlang.files()["suite.v"]
+        for task, kernel in vlang.kernels().items():
+            self.assertEqual(source.count(kernel), 1, task)
+
     def test_tail_calls_and_allocations_count_as_kernel_source(self):
         from .functional import kernels
         from .ports import kernel, source
@@ -225,7 +237,7 @@ class Design(unittest.TestCase):
             self.assertFalse({"short.py", PEAK.name, "edition8.md"} & set(protocol(edition)["scripts"]))
             self.assertNotIn("memory", protocol(edition))
         self.assertEqual(plan("Metal", 8), plan("Metal"))
-        for edition in (8, 9):
+        for edition in (8, 9, 10):
             self.assertLessEqual({"short.py", PEAK.name, "edition8.md"}, set(protocol(edition)["scripts"]))
         formatter = Path("build/metalfmt")
         if formatter.exists():
@@ -423,9 +435,9 @@ class Publication(unittest.TestCase):
         older = [name for name, item in self.history.items() if item["edition"] == 1]
         self.assertTrue(older)
         self.assertEqual(self.history[older[0]]["implementations"], 19)
-        self.assertEqual(self.data["protocol"]["edition"], 9)
+        self.assertEqual(self.data["protocol"]["edition"], 10)
         self.assertEqual({(v["edition"], v["implementations"]) for v in self.history.values()},
-                         {(1, 19), (2, 42), (3, 44), (4, 45), (5, 47), (6, 83), (7, 84), (8, 84), (9, 91)})
+                         {(1, 19), (2, 42), (3, 44), (4, 45), (5, 47), (6, 83), (7, 84), (8, 84), (9, 91), (10, 92)})
         entries = self.data["entries"]
         self.assertEqual(entries["Blood (bawk)"]["sources"], entries["AWK"]["sources"])
         self.assertIn("release-fast", entries["ZeroLang"]["build"])
@@ -443,7 +455,7 @@ class Publication(unittest.TestCase):
         name = next(iter(self.history))
         raw = (RUNS / name).read_bytes()
         self.assertEqual(sha(raw), self.history[name]["sha256"])
-        self.assertEqual(len(json.loads(gzip.decompress(raw))["rows"]), 91 * 96 * 2 * 5)
+        self.assertEqual(len(json.loads(gzip.decompress(raw))["rows"]), 92 * 96 * 2 * 5)
         rows = self.data["rows"]
         original = fold(rows)
         altered = [[*r[:4], 10**15, *r[5:]] if r[2] < 0 else r for r in rows]
@@ -454,7 +466,7 @@ class Publication(unittest.TestCase):
         self.assertIsNone(fold(altered)["overall"][altered[index][3]][2])
         self.assertEqual(len(original["families"]), 24)
         self.assertEqual(set(original["tasks"]), set(TASKS))
-        self.assertEqual(len(original["tests"]), 90)
+        self.assertEqual(len(original["tests"]), 91)
 
     def test_artifacts(self):
         with zipfile.ZipFile(SITE / "matched-sources.zip") as files:
@@ -465,7 +477,7 @@ class Publication(unittest.TestCase):
             (SITE / "matched-data.js").read_text().split(" = ", 1)[1].rstrip(";\n")
         )
         self.assertTrue(set(SURVEY) <= report["groups"].keys())
-        self.assertEqual(report["measured"] * report["batch"], 91 * 96 * 2 * 4 * 160)
+        self.assertEqual(report["measured"] * report["batch"], 92 * 96 * 2 * 4 * 160)
         self.assertEqual(report["history"], self.history)
         for i, encoding in enumerate(report["encodings"]):
             with self.subTest(encoding=encoding):
@@ -507,7 +519,7 @@ class Publication(unittest.TestCase):
                 self.assertEqual(float(row["holm_p"]), result["adjusted"])
         for filename in ("leaderboard.html", "index.html"):
             page = (SITE / filename).read_text()
-            self.assertIn("96 programs. 91 implementations.", page.replace("<span>", "").replace("</span>", ""))
+            self.assertIn("96 programs. 92 implementations.", page.replace("<span>", "").replace("</span>", ""))
             self.assertIn(
                 "matched-data.js?v="
                 + sha((SITE / "matched-data.js").read_bytes())[:12],

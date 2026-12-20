@@ -560,5 +560,13 @@
   "license": "AGPL-3.0",
   "logo": "buildlang.png",
   "color": null
+ },
+ "V": {
+  "impl": "V",
+  "site": "https://vlang.io/",
+  "source": "https://github.com/vlang/v",
+  "license": "MIT",
+  "logo": "vlang.svg",
+  "color": "#536b8a"
  }
 }

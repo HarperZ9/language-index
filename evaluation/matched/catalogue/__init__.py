@@ -78,6 +78,7 @@ MODULES = (
     "ultraviolet",
     "vera",
     "vibelang",
+    "vlang",
     "vow",
     "with_lang",
 )

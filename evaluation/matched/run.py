@@ -32,10 +32,11 @@ BLOCKS = 4
 COPIES = 4
 
 
-EDITION = 9
+EDITION = 10
+NINE_FIELD = {k: v for k, v in LANGS.items() if k != "V"}
 # Edition 9 adds these entries and moves Omega to its committed compiler.
 NINTH = ("Sweat", "BuildLang", "Goose", "Ultraviolet", "VibeLang", "Idris", "F*")
-EIGHTH = {k: v for k, v in LANGS.items() if k not in NINTH}
+EIGHTH = {k: v for k, v in NINE_FIELD.items() if k not in NINTH}
 SIXTH = {k: v for k, v in EIGHTH.items() if k != "Rattle"}
 FIFTH = {k: v for k, v in LANGS.items() if k not in CATALOGUE}
 FOURTH = {k: v for k, v in FIFTH.items() if k not in ("Omega", "Koru")}
@@ -44,10 +45,10 @@ SECOND = {k: v for k, v in THIRD.items() if k not in ("Alien", "Gig")}
 
 
 def field_for(edition):
-    if type(edition) is not int or edition not in (1, 2, 3, 4, 5, 6, 7, 8, EDITION):
+    if type(edition) is not int or edition not in (1, 2, 3, 4, 5, 6, 7, 8, 9, EDITION):
         raise ValueError("unknown edition")
     # Edition 8 keeps the edition 7 field and changes the Metal port and the memory reading.
-    return {1: ORIGINAL, 2: SECOND, 3: THIRD, 4: FOURTH, 5: FIFTH, 6: SIXTH, 7: EIGHTH, 8: EIGHTH, EDITION: LANGS}[edition]
+    return {1: ORIGINAL, 2: SECOND, 3: THIRD, 4: FOURTH, 5: FIFTH, 6: SIXTH, 7: EIGHTH, 8: EIGHTH, 9: NINE_FIELD, EDITION: LANGS}[edition]
 
 
 def schedule(edition=EDITION):
@@ -191,6 +192,14 @@ def protocol(edition=EDITION):
         })
     if edition >= 9:
         manifest["scripts"]["edition9.md"] = sha((HERE / "edition9.md").read_bytes())
+    if edition == 9:
+        # Preserve the collector and catalogue from 98ce25be.
+        manifest["scripts"].update({
+            "run.py": "fc4cb0abb0cd69eb1898e1e0538f2dd47d1caf3e0ce63c54050dae4700d2537f",
+            "catalogue/__init__.py": "e5fbc0aba5ae5b1eb269ef16a85b3673af150161fe99b44d98a527c156e0ade4",
+        })
+    if edition >= 10:
+        manifest["scripts"]["edition10.md"] = sha((HERE / "edition10.md").read_bytes())
     return manifest
 
 

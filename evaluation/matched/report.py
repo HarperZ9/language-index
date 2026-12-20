@@ -45,7 +45,7 @@ def require(ok, what):
 
 def validate(data):
     edition = data["protocol"].get("edition", 1)
-    require(type(edition) is int and edition in (1, 2, 3, 4, 5, 6, 7, 8, EDITION), "edition")
+    require(type(edition) is int and edition in (1, 2, 3, 4, 5, 6, 7, 8, 9, EDITION), "edition")
     manifest, plans = specification(edition)
     require(data["protocol"] == manifest and data["env"] == ENV, "protocol")
     require(set(data["entries"]) == set(plans), "implementation set")
